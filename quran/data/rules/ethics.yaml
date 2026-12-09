@@ -1,0 +1,153 @@
+# General ethics.
+version: 1
+rules:
+  - id: ETHICS_THEFT_HARAM
+    domain: ethics
+    topic: wealth
+    ruling: HARAM
+    when: 'theft_present() AND NOT mode_in("discussing", "teaching", "reporting")'
+    description: Theft is prohibited.
+    priority: 450
+    scope: specific
+    evidence: [q2_188, q4_29, q5_8]
+    confidence_level: MODERATE
+
+  - id: ETHICS_FRAUD_HARAM
+    domain: ethics
+    topic: honesty
+    ruling: HARAM
+    when: 'entity_matches("fraud") AND NOT mode_in("discussing", "teaching", "reporting", "researching")'
+    description: Fraud is prohibited.
+    priority: 450
+    scope: specific
+    evidence: [q4_29, h_cheating]
+    confidence_level: MODERATE
+
+  - id: ETHICS_OPPRESSION_HARAM
+    domain: ethics
+    topic: justice
+    ruling: HARAM
+    when: 'entity_matches("oppression")'
+    description: Oppression and injustice are prohibited.
+    priority: 460
+    scope: specific
+    evidence: [q16_90, q4_135, q5_8]
+    confidence_level: MODERATE
+
+  - id: ETHICS_CHARITY_MANDUB
+    domain: ethics
+    topic: charity
+    ruling: MANDUB
+    when: 'entity_matches("charity")'
+    description: Charity is recommended.
+    priority: 220
+    evidence: [q2_110, q16_90]
+    confidence_level: MODERATE
+
+  - id: ETHICS_BACKBITING_HARAM
+    domain: ethics
+    topic: honesty
+    ruling: HARAM
+    when: 'entity_matches("backbiting") OR entity_matches("slander")'
+    description: Backbiting and slander are prohibited.
+    priority: 420
+    scope: specific
+    evidence: [q49_12, q49_11]
+    confidence_level: MODERATE
+
+  - id: ETHICS_LYING_HARAM
+    domain: ethics
+    topic: honesty
+    ruling: HARAM
+    when: 'entity_matches("lying") AND NOT mode_in("discussing", "teaching", "reporting", "researching")'
+    description: Lying and deliberate falsehood are prohibited.
+    priority: 430
+    scope: specific
+    evidence: [q49_12, q4_135, q5_8]
+    confidence_level: MODERATE
+
+  - id: ETHICS_BRIBERY_HARAM
+    domain: ethics
+    topic: corruption
+    ruling: HARAM
+    when: 'entity_matches("bribery") AND NOT mode_in("discussing", "teaching", "reporting", "researching")'
+    description: Bribery and corrupt gain are prohibited.
+    priority: 460
+    scope: specific
+    evidence: [q2_188, q4_29, q5_8]
+    confidence_level: MODERATE
+
+  - id: ETHICS_MURDER_HARAM
+    domain: ethics
+    topic: life
+    ruling: HARAM
+    when: 'entity_matches("murder") AND NOT mode_in("discussing", "teaching", "reporting", "researching")'
+    description: Murder and unjust killing are prohibited.
+    priority: 500
+    scope: specific
+    evidence: [q5_32, q4_29, q4_135]
+    confidence_level: HIGH
+
+  - id: ETHICS_SUICIDE_HARAM
+    domain: ethics
+    topic: life
+    ruling: HARAM
+    when: 'entity_matches("suicide") AND NOT mode_in("discussing", "teaching", "reporting", "researching")'
+    description: Suicide and self-destruction are prohibited.
+    priority: 500
+    scope: specific
+    evidence: [q4_29, q5_32]
+    confidence_level: HIGH
+
+  - id: ETHICS_ZINA_HARAM
+    domain: general
+    topic: sexuality
+    ruling: HARAM
+    when: 'entity_matches("zina") OR entity_matches("fornication")'
+    description: Zina (unlawful sexual intercourse) is prohibited.
+    priority: 500
+    scope: specific
+    evidence: [q17_32, q4_29]
+    confidence_level: HIGH
+
+  - id: ETHICS_GENERAL_MUBAH
+    domain: ethics
+    topic: conduct
+    ruling: MUBAH
+    when: 'domain_is("ethics") AND mode_is("performing") AND NOT theft_present() AND NOT deception_present() AND NOT harm_present()'
+    description: Neutral conduct with no established harm or prohibition is permitted.
+    priority: 120
+    evidence: [q2_168, h_silence_pardon]
+    confidence_level: LIMITED
+
+  - id: ETHICS_HARM_CONCEPT_HARAM
+    domain: ethics
+    topic: harm
+    ruling: HARAM
+    when: 'entity_matches("harm")'
+    description: Causing harm and injury is prohibited.
+    priority: 420
+    scope: specific
+    evidence: [q2_195, q5_2, h_no_harm]
+    confidence_level: MODERATE
+
+  - id: ETHICS_JUSTICE_WAJIB
+    domain: ethics
+    topic: justice
+    ruling: WAJIB
+    when: 'entity_matches("justice")'
+    description: Upholding justice and fairness is obligatory.
+    priority: 400
+    scope: specific
+    evidence: [q4_58, q16_90]
+    confidence_level: MODERATE
+
+  - id: ETHICS_NECESSITY_MUBAH
+    domain: ethics
+    topic: necessity
+    ruling: MUBAH
+    when: 'entity_matches("necessity")'
+    description: Necessity is a recognized principle that may relax prohibitions within limits.
+    priority: 260
+    evidence: [q2_173, q5_3]
+    confidence_level: LIMITED

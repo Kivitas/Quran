@@ -1,0 +1,78 @@
+# Technology and artificial intelligence.
+version: 1
+rules:
+  - id: TECH_DEEPFAKE_HARAM
+    domain: technology
+    topic: ai_content
+    ruling: HARAM
+    when: 'entity_matches("deepfake") AND NOT consent_present()'
+    description: Creating deceptive deepfakes without consent is prohibited deception and harm.
+    priority: 430
+    scope: specific
+    evidence: [q49_12, q5_2, h_cheating]
+    confidence_level: MODERATE
+
+  - id: TECH_AI_CONTENT_DISPUTED
+    domain: technology
+    topic: ai_content
+    ruling: DISPUTED
+    when: 'entity_matches("ai_generated_content") AND NOT entity_matches("deepfake")'
+    description: AI-generated content raises unresolved questions of copyright, attribution and deception.
+    priority: 280
+    evidence:
+      - type: SCHOLARLY
+        reference: Contemporary discussions of AI-generated content
+        verified: false
+    confidence_level: LIMITED
+
+  - id: TECH_AI_USE_HALAL
+    domain: technology
+    topic: ai_use
+    ruling: HALAL
+    when: '(entity_matches("ai") OR entity_matches("generative_ai")) AND NOT promotes_prohibited() AND NOT deception_present() AND NOT unauthorized_intent()'
+    description: Using AI tools for permissible purposes is lawful.
+    priority: 180
+    evidence: [q2_168, q5_2, h_intentions]
+    confidence_level: LIMITED
+
+  - id: TECH_TRADING_BOT_DISPUTED
+    domain: technology
+    topic: trading_bots
+    ruling: DISPUTED
+    when: 'entity_matches("automated_trading")'
+    description: Automated trading inherits the ruling of the underlying instruments and their speculation.
+    priority: 300
+    scope: specific
+    evidence: [q2_275, q4_29]
+    confidence_level: LIMITED
+
+  - id: TECH_PRIVACY_DISPUTED
+    domain: technology
+    topic: privacy
+    ruling: DISPUTED
+    when: 'data_privacy_risk() AND NOT consent_present()'
+    description: Tracking and data collection without consent raise a privacy concern.
+    priority: 300
+    scope: specific
+    evidence: [q49_12, q24_19]
+    confidence_level: LIMITED
+
+  - id: TECH_GENERAL_HALAL
+    domain: technology
+    topic: platforms
+    ruling: HALAL
+    when: 'domain_is("technology") AND NOT promotes_prohibited() AND NOT deception_present() AND NOT unauthorized_intent()'
+    description: Ordinary use of technology is permitted.
+    priority: 120
+    evidence: [q2_168, h_silence_pardon]
+    confidence_level: LIMITED
+
+  - id: TECH_MOUSE_DEVICE_HALAL
+    domain: technology
+    topic: devices
+    ruling: HALAL
+    when: 'entity_matches("mouse_device")'
+    description: Using a computer mouse is ordinary permitted technology.
+    priority: 180
+    evidence: [q2_168]
+    confidence_level: LIMITED

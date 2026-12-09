@@ -1,0 +1,55 @@
+# Communication and speech.
+version: 1
+rules:
+  - id: COMM_INSULT_HARAM
+    domain: communication
+    topic: manner
+    ruling: HARAM
+    when: 'entity_matches("insult")'
+    description: Insulting, mocking and name-calling are prohibited.
+    priority: 400
+    scope: specific
+    evidence: [q49_11, q49_12]
+    confidence_level: MODERATE
+
+  - id: COMM_BACKBITING_HARAM
+    domain: communication
+    topic: manner
+    ruling: HARAM
+    when: 'entity_matches("backbiting") OR entity_matches("gossip")'
+    description: Backbiting and gossip are prohibited.
+    priority: 420
+    scope: specific
+    evidence: [q49_12]
+    confidence_level: MODERATE
+
+  - id: COMM_LYING_HARAM
+    domain: communication
+    topic: honesty
+    ruling: HARAM
+    when: 'entity_matches("lying")'
+    description: Lying is prohibited.
+    priority: 430
+    scope: specific
+    evidence: [q2_42, h_cheating]
+    confidence_level: MODERATE
+
+  - id: COMM_RECORDING_DISPUTED
+    domain: communication
+    topic: privacy
+    ruling: DISPUTED
+    when: 'entity_matches("recording") AND NOT consent_present()'
+    description: Recording a private conversation without consent raises a privacy concern.
+    priority: 260
+    evidence: [q49_12, q24_19]
+    confidence_level: LIMITED
+
+  - id: COMM_COMMUNICATION_HALAL
+    domain: communication
+    topic: speech
+    ruling: HALAL
+    when: 'domain_is("communication") AND NOT deception_present() AND NOT promotes_prohibited()'
+    description: Ordinary truthful communication is permitted.
+    priority: 140
+    evidence: [q4_58, h_trust]
+    confidence_level: LIMITED

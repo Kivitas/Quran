@@ -1,0 +1,42 @@
+# Transportation.
+version: 1
+rules:
+  - id: TRANS_DRIVING_HALAL
+    domain: transportation
+    topic: driving
+    ruling: HALAL
+    when: 'entity_matches("driving") AND NOT harm_present()'
+    description: Driving is permitted when traffic law and safety are observed.
+    priority: 180
+    evidence: [q2_195, q4_58]
+    confidence_level: LIMITED
+
+  - id: TRANS_RIDE_HAILING_HALAL
+    domain: transportation
+    topic: ride_hailing
+    ruling: HALAL
+    when: 'entity_matches("ride_hailing") AND NOT promotes_prohibited()'
+    description: Ride-hailing work is permitted with lawful contracts and taxes.
+    priority: 200
+    evidence: [q4_29, h_wages]
+    confidence_level: LIMITED
+
+  - id: TRANS_CAR_LOAN_DISPUTED
+    domain: transportation
+    topic: ownership
+    ruling: DISPUTED
+    when: 'entity_matches("car_loan")'
+    description: Interest-based car finance contains riba, with necessity discussions.
+    priority: 260
+    evidence: [q2_275, q2_278]
+    confidence_level: LIMITED
+
+  - id: TRANSPORTATION_GENERAL_HALAL
+    domain: transportation
+    topic: general
+    ruling: HALAL
+    when: 'domain_is("transportation") AND not_prohibited_entity()'
+    description: Ordinary transportation matters are permitted unless a specific prohibition applies.
+    priority: 100
+    evidence: [q2_168]
+    confidence_level: LIMITED

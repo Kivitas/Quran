@@ -1,0 +1,55 @@
+# Social media and online conduct.
+version: 1
+rules:
+  - id: SOCIAL_HARASSMENT_HARAM
+    domain: social_media
+    topic: conduct
+    ruling: HARAM
+    when: 'entity_matches("trolling")'
+    description: Online harassment, bullying and doxxing are prohibited.
+    priority: 430
+    scope: specific
+    evidence: [q49_11, q49_12, q24_19]
+    confidence_level: MODERATE
+
+  - id: SOCIAL_PROMOTION_HARAM
+    domain: social_media
+    topic: monetisation
+    ruling: HARAM
+    when: 'promotes_prohibited() AND content_about_prohibited()'
+    description: Advertising or promoting a prohibited product or activity is prohibited cooperation.
+    priority: 400
+    scope: specific
+    evidence: [q5_2, q5_90, q24_19]
+    confidence_level: MODERATE
+
+  - id: SOCIAL_INFLUENCER_DISPUTED
+    domain: social_media
+    topic: influencer
+    ruling: DISPUTED
+    when: 'entity_matches("sponsored_post") OR entity_matches("content_creation")'
+    description: Influencer income is assessed by what is promoted and how.
+    priority: 260
+    evidence: [q5_2, h_cheating]
+    confidence_level: LIMITED
+
+  - id: SOCIAL_PRIVACY_DISPUTED
+    domain: social_media
+    topic: conduct
+    ruling: DISPUTED
+    when: 'data_privacy_risk() AND NOT consent_present()'
+    description: Tracking and publishing others' data without consent raises privacy concerns.
+    priority: 280
+    scope: specific
+    evidence: [q49_12, q24_19]
+    confidence_level: LIMITED
+
+  - id: SOCIAL_POSTING_HALAL
+    domain: social_media
+    topic: posting
+    ruling: HALAL
+    when: 'domain_is("social_media") AND NOT promotes_prohibited() AND NOT deception_present() AND NOT data_privacy_risk()'
+    description: Posting permissible content is lawful.
+    priority: 150
+    evidence: [q2_168, q5_2]
+    confidence_level: LIMITED

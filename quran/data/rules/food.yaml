@@ -1,0 +1,283 @@
+# Food, ingredients and slaughter.
+version: 1
+rules:
+  - id: FOOD_PORK_HARAM
+    domain: food
+    topic: pork
+    ruling: HARAM
+    when: 'domain_is("food") AND pork_present() AND internal_consumption()'
+    description: Eating pork or pork-derived food is prohibited.
+    interpretation: >-
+      The prohibition is established by explicit Quranic text and broad agreement. It is not
+      affected by the word being mentioned in a discussion, which is handled by other rules.
+    priority: 500
+    scope: specific
+    evidence: [q2_173, q5_3, h_halal_clear]
+    confidence_level: HIGH
+    ontology_refs: [pork, pig, lard]
+
+  - id: FOOD_PORK_COERCED_EXCUSE
+    domain: food
+    topic: pork
+    ruling: NOT_APPLICABLE
+    when: 'pork_present() AND coerced()'
+    description: Eating pork under genuine coercion is excused rather than classified as a prohibited choice.
+    priority: 700
+    scope: override
+    evidence: [q2_173, q16_106]
+    confidence_level: MODERATE
+
+  - id: FOOD_PORK_ACCIDENTAL_EXCUSE
+    domain: food
+    topic: pork
+    ruling: NOT_APPLICABLE
+    when: 'pork_present() AND accidental()'
+    description: Eating pork by accident is not a deliberate prohibited act.
+    priority: 680
+    scope: override
+    evidence: [q2_173]
+    confidence_level: MODERATE
+
+  - id: FOOD_PORK_SELL_HARAM
+    domain: food
+    topic: pork
+    ruling: HARAM
+    when: 'domain_is("food") AND pork_present() AND mode_in("selling", "buying", "manufacturing", "facilitating")'
+    description: Selling or facilitating the sale of pork is prohibited.
+    priority: 480
+    evidence: [h_price_forbidden, q5_2, q2_173]
+
+  - id: FOOD_PORK_AVOIDED
+    domain: food
+    topic: pork
+    ruling: NOT_APPLICABLE
+    when: 'pork_present() AND mode_is("not_doing")'
+    description: Avoiding pork describes conformity with the prohibition, not a prohibited act.
+    priority: 400
+    scope: specific
+    evidence: [q2_173]
+
+  - id: FOOD_PORCINE_GELATIN_HARAM
+    domain: food
+    topic: gelatin
+    ruling: HARAM
+    when: 'entity_matches("porcine_gelatin")'
+    description: Gelatin explicitly derived from pigs is prohibited.
+    priority: 460
+    scope: specific
+    evidence: [q2_173, q5_3]
+    ontology_refs: [porcine_gelatin, gelatin, pig]
+
+  - id: FOOD_GELATIN_UNKNOWN_ORIGIN
+    domain: food
+    topic: gelatin
+    ruling: INSUFFICIENT_INFORMATION
+    when: 'entity_matches("gelatin") AND property_unknown("animal_origin")'
+    description: The permissibility of gelatin depends on its animal source and process, which are unknown.
+    interpretation: >-
+      Gelatin may be porcine, bovine, fish-based or synthetic. Without the source and certification
+      the engine cannot classify it.
+    priority: 455
+    scope: specific
+    evidence: [q2_173, q5_3]
+    confidence_level: LIMITED
+    ontology_refs: [gelatin]
+
+  - id: FOOD_GELATIN_DISPUTED
+    domain: food
+    topic: gelatin
+    ruling: DISPUTED
+    when: 'entity_matches("gelatin") AND NOT halal_certified()'
+    description: Non-pork gelatin without certification is a recognised point of disagreement.
+    interpretation: >-
+      Schools differ over whether industrial transformation purifies animal-derived gelatin and
+      whether non-pork sources require Islamic slaughter. The engine preserves the disagreement.
+    priority: 350
+    evidence:
+      - type: SCHOLARLY
+        reference: Comparative fiqh summaries on gelatin and istihalah
+        verified: false
+        note: Summary of school positions; see jurisprudence/disagreement.py.
+      - inst_iifa
+    confidence_level: LIMITED
+    ontology_refs: [gelatin, bovine_gelatin]
+
+  - id: FOOD_INTOXICANT_HARAM
+    domain: food
+    topic: intoxicants
+    ruling: HARAM
+    when: 'domain_is("food") AND intoxicating_beverage_present() AND internal_consumption()'
+    description: Drinking an intoxicating beverage is prohibited.
+    priority: 500
+    scope: specific
+    evidence: [q5_90, q5_91, q2_219, h_intoxicant]
+    confidence_level: HIGH
+    ontology_refs: [khamr, wine, beer, spirits]
+
+  - id: FOOD_INTOXICANT_COERCED_EXCUSE
+    domain: food
+    topic: intoxicants
+    ruling: NOT_APPLICABLE
+    when: 'domain_is("food") AND intoxicating_beverage_present() AND (coerced() OR accidental())'
+    description: Drinking an intoxicant under coercion or by accident is not a deliberate prohibited choice.
+    priority: 690
+    scope: override
+    evidence: [q2_173, q16_106]
+    confidence_level: MODERATE
+
+  - id: FOOD_INTOXICANT_INGREDIENT_DISPUTED
+    domain: food
+    topic: intoxicants
+    ruling: DISPUTED
+    when: 'domain_is("food") AND has_property("intoxicant") AND NOT intoxicating_beverage_present() AND internal_consumption()'
+    description: Alcohol as a minor ingredient in food or extract is a recognised disagreement.
+    interpretation: >-
+      The core prohibition concerns intoxicating drinks. Whether residual alcohol in flavourings or
+      extracts is excused depends on quantity, purpose and the school.
+    priority: 330
+    evidence: [q5_90, q2_219]
+    confidence_level: LIMITED
+    ontology_refs: [alcohol, vanilla_extract]
+
+  - id: FOOD_MEAT_SLAUGHTER_UNKNOWN
+    domain: food
+    topic: slaughter
+    ruling: INSUFFICIENT_INFORMATION
+    when: 'is_meat() AND disclosure_unknown() AND NOT halal_certified() AND NOT pork_present()'
+    description: The species may be permissible but the slaughter method and sourcing are not established.
+    priority: 420
+    scope: specific
+    evidence: [q6_118, q6_121, q5_5]
+    confidence_level: LIMITED
+
+  - id: FOOD_MEAT_HALAL
+    domain: food
+    topic: meat
+    ruling: HALAL
+    when: 'is_meat() AND NOT pork_present() AND NOT disclosure_unknown()'
+    description: Permissible meat is lawful when the species is permitted and no prohibited factor is established.
+    priority: 200
+    evidence: [q2_168, q6_118, q5_5, h_halal_clear]
+    confidence_level: MODERATE
+
+  - id: FOOD_SEAFOOD_HALAL
+    domain: food
+    topic: seafood
+    ruling: HALAL
+    when: 'entity_matches("fish") AND internal_consumption()'
+    description: Fish is generally permitted.
+    priority: 300
+    evidence: [q2_168, q5_5]
+    confidence_level: MODERATE
+    ontology_refs: [fish, seafood]
+
+  - id: FOOD_SHELLFISH_HANAFI_DISPUTED
+    domain: food
+    topic: seafood
+    ruling: DISPUTED
+    when: 'entity_matches("shellfish") AND madhhab_is("hanafi")'
+    description: The Hanafi school restricts permitted seafood to fish; shellfish is disputed.
+    priority: 340
+    madhhabs: [hanafi]
+    evidence:
+      - type: SCHOLARLY
+        reference: Hanafi fiqh summaries on seafood
+        verified: false
+        note: School summary; verify against primary Hanafi works.
+    confidence_level: LIMITED
+
+  - id: FOOD_SHELLFISH_HALAL
+    domain: food
+    topic: seafood
+    ruling: HALAL
+    when: 'entity_matches("shellfish") AND NOT madhhab_is("hanafi")'
+    description: Most schools permit shellfish as seafood.
+    priority: 300
+    evidence:
+      - type: SCHOLARLY
+        reference: Cross-school summaries on seafood
+        verified: false
+    confidence_level: LIMITED
+
+  - id: FOOD_UNKNOWN_INGREDIENT
+    domain: food
+    topic: additives
+    ruling: INSUFFICIENT_INFORMATION
+    when: 'domain_is("food") AND unknown_ingredient() AND NOT halal_certified() AND internal_consumption()'
+    description: An additive or ingredient has an unknown animal origin.
+    priority: 380
+    scope: specific
+    evidence: [q2_168, q6_121]
+    confidence_level: LIMITED
+
+  - id: FOOD_CERTIFIED_HALAL
+    domain: food
+    topic: certification
+    ruling: HALAL
+    when: 'domain_is("food") AND halal_certified() AND NOT pork_present()'
+    description: A food certified by a recognised halal body is presumed permissible.
+    interpretation: >-
+      Certification is institutional evidence, not primary religious evidence. It records a
+      supplier's determination and can be wrong.
+    priority: 250
+    evidence:
+      - inst_smiic
+      - inst_hqc
+    confidence_level: LIMITED
+
+  - id: FOOD_INTOXICANT_SALE_HARAM
+    domain: food
+    topic: intoxicants
+    ruling: HARAM
+    when: 'domain_is("food") AND intoxicating_beverage_present() AND mode_in("selling", "buying", "manufacturing", "facilitating")'
+    description: Selling, buying or producing intoxicating drinks is prohibited.
+    priority: 490
+    scope: specific
+    evidence: [q5_90, q5_2]
+    confidence_level: MODERATE
+
+  - id: FOOD_GENERAL_HALAL
+    domain: food
+    topic: general
+    ruling: HALAL
+    when: 'domain_is("food") AND internal_consumption() AND NOT pork_present() AND NOT intoxicating_beverage_present() AND NOT is_meat() AND NOT ambiguity_present("undisclosed_ingredients")'
+    description: Food is permitted unless a specific prohibition or unresolved doubt applies.
+    priority: 90
+    evidence: [q2_168, q2_173]
+    confidence_level: LIMITED
+
+  - id: FOOD_ADDITIVE_ANIMAL_ORIGIN
+    domain: food
+    topic: additives
+    ruling: INSUFFICIENT_INFORMATION
+    when: 'entity_matches("emulsifier") AND property_unknown("animal_origin")'
+    description: Emulsifiers such as mono- and diglycerides may be animal or plant derived.
+    priority: 390
+    scope: specific
+    evidence: [q6_121]
+    confidence_level: LIMITED
+
+  - id: FOOD_INSECT_DISPUTED
+    domain: food
+    topic: insects
+    ruling: DISPUTED
+    when: 'entity_matches("cricket_insect") AND internal_consumption()'
+    description: Eating insects is debated across the schools; some allow it and some restrict it.
+    priority: 560
+    scope: override
+    evidence:
+      - type: SCHOLARLY
+        reference: Comparative fiqh summaries on eating insects and locusts
+        verified: false
+    confidence_level: LIMITED
+
+  - id: FOOD_DATE_FRUIT_HALAL
+    domain: food
+    topic: fruit
+    ruling: HALAL
+    when: 'entity_matches("date_fruit")'
+    description: Dates are lawful food and carry the value of a wholesome provision.
+    interpretation: Applies the permitted-sense rubric step 4 (lawful food) in PERMITTED_SENSE_RUBRIC.md.
+    priority: 200
+    evidence: [q2_168, q6_118]
+    confidence_level: LIMITED

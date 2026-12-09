@@ -1,0 +1,131 @@
+# Medicine and health.
+version: 1
+rules:
+  - id: MED_NECESSITY_PERMITTED
+    domain: medicine
+    topic: necessity
+    ruling: HALAL
+    when: 'medical_use() AND necessity_established() AND (pork_present() OR animal_derived() OR has_property("intoxicant"))'
+    description: A prohibited substance may be used when a genuine medical necessity is established.
+    interpretation: >-
+      This is a narrow necessity exception, not a general permission. It requires a real threat, no
+      permissible alternative, and use limited to what removes the threat.
+    priority: 420
+    scope: specific
+    evidence: [q2_173, q5_3, h_cure, h_no_harm]
+    confidence_level: MODERATE
+
+  - id: MED_ANIMAL_INGREDIENT_UNKNOWN
+    domain: medicine
+    topic: animal_ingredients
+    ruling: INSUFFICIENT_INFORMATION
+    when: 'medical_use() AND animal_derived() AND NOT necessity_established() AND NOT disclosure_known()'
+    description: The medicine contains an animal-derived ingredient of unknown origin and no necessity is established.
+    priority: 400
+    scope: specific
+    evidence: [q2_173, q5_3]
+
+  - id: MED_MEDICATION_HALAL
+    domain: medicine
+    topic: medication
+    ruling: HALAL
+    when: 'entity_matches("medication") AND NOT animal_derived() AND NOT has_property("intoxicant")'
+    description: A medicine with no prohibited ingredient is permitted.
+    priority: 260
+    evidence: [q2_168, h_cure]
+    confidence_level: MODERATE
+
+  - id: MED_VACCINE_DISPUTED
+    domain: medicine
+    topic: vaccines
+    ruling: DISPUTED
+    when: 'entity_matches("vaccine")'
+    description: Vaccine rulings depend on ingredients, necessity and assessed benefit and harm.
+    interpretation: >-
+      Contemporary authorities generally permit vaccination where benefit outweighs harm, but the
+      details of ingredients and alternatives are debated.
+    priority: 250
+    evidence:
+      - inst_iifa
+      - type: SCHOLARLY
+        reference: Contemporary medical fiqh summaries on vaccination
+        verified: false
+    confidence_level: LIMITED
+
+  - id: MED_BLOOD_TRANSFUSION_HALAL
+    domain: medicine
+    topic: blood_organ
+    ruling: HALAL
+    when: 'entity_matches("blood_transfusion")'
+    description: Blood transfusion is permitted for medical treatment.
+    priority: 300
+    evidence: [q2_173, h_cure]
+    confidence_level: LIMITED
+
+  - id: MED_ORGAN_DONATION_DISPUTED
+    domain: medicine
+    topic: blood_organ
+    ruling: DISPUTED
+    when: 'entity_matches("organ_donation")'
+    description: Organ donation and transplantation are subject to recognised disagreement.
+    priority: 240
+    evidence:
+      - inst_iifa
+      - type: SCHOLARLY
+        reference: Contemporary fiqh council discussions on organ donation
+        verified: false
+    confidence_level: LIMITED
+
+  - id: MED_COSMETIC_PROCEDURE_DISPUTED
+    domain: medicine
+    topic: cosmetic
+    ruling: DISPUTED
+    when: 'entity_matches("cosmetic_surgery")'
+    description: Cosmetic procedures are assessed by necessity, harm and deception.
+    priority: 230
+    evidence: [h_no_harm, q2_195]
+    confidence_level: LIMITED
+
+  - id: MED_RESEARCH_HALAL
+    domain: medicine
+    topic: research
+    ruling: HALAL
+    when: 'mode_in("researching", "discussing", "teaching") AND NOT promotes_prohibited()'
+    description: Medical research and education are permissible when conducted ethically.
+    priority: 120
+    evidence: [q16_125, h_cure]
+    confidence_level: LIMITED
+
+  - id: MED_ABORTION_DISPUTED
+    domain: medicine
+    topic: reproductive
+    ruling: DISPUTED
+    when: 'abortion_present()'
+    description: Abortion is assessed by stage, medical necessity and the weight of recognised disagreement.
+    interpretation: >-
+      The engine does not issue a blanket ruling. The stage of pregnancy, danger to the mother and
+      the reason for the procedure materially change the analysis across the schools.
+    priority: 450
+    scope: override
+    confidence_level: LIMITED
+
+  - id: MED_EMERGENCY_NECESSITY
+    domain: medicine
+    topic: emergency
+    ruling: HALAL
+    when: 'emergency_context() AND necessity_established()'
+    description: Emergency treatment is permitted even where ordinary conditions cannot be met.
+    priority: 350
+    scope: specific
+    evidence: [q2_173, q5_3, q2_195]
+    confidence_level: MODERATE
+
+  - id: MEDICINE_GENERAL_HALAL
+    domain: medicine
+    topic: general
+    ruling: HALAL
+    when: 'domain_is("medicine") AND not_prohibited_entity()'
+    description: Ordinary medicine matters are permitted unless a specific prohibition applies.
+    priority: 100
+    evidence: [q2_168]
+    confidence_level: LIMITED

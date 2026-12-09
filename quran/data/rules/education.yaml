@@ -1,0 +1,52 @@
+# Education and academic integrity.
+version: 1
+rules:
+  - id: EDU_CHEATING_HARAM
+    domain: education
+    topic: academic_honesty
+    ruling: HARAM
+    when: 'entity_matches("exam_cheating") OR entity_matches("plagiarism")'
+    description: Exam cheating and plagiarism are prohibited deception and taking of another's work.
+    priority: 420
+    scope: specific
+    evidence: [h_cheating, q4_29, q2_42]
+    confidence_level: MODERATE
+
+  - id: EDU_STUDENT_LOAN_DISPUTED
+    domain: education
+    topic: student_finance
+    ruling: DISPUTED
+    when: 'entity_matches("student_loan")'
+    description: Interest-bearing student loans involve riba, with necessity discussions.
+    priority: 280
+    evidence: [q2_275, q2_278]
+    confidence_level: LIMITED
+
+  - id: EDU_LEARNING_HALAL
+    domain: education
+    topic: study
+    ruling: HALAL
+    when: 'domain_is("education") AND mode_in("performing", "researching") AND NOT promotes_prohibited()'
+    description: Studying and teaching permissible subjects is lawful.
+    priority: 150
+    evidence: [q3_104, q16_125]
+    confidence_level: MODERATE
+
+  - id: EDU_RESEARCH_HALAL
+    domain: education
+    topic: research
+    ruling: HALAL
+    when: 'entity_matches("academic_research") AND NOT promotes_prohibited()'
+    description: Academic research is permitted when conducted honestly.
+    priority: 170
+    evidence: [q16_125, h_trust]
+    confidence_level: LIMITED
+
+  - id: EDU_DISCUSS
+    domain: education
+    topic: discussion
+    ruling: NOT_APPLICABLE
+    when: 'mode_in("discussing", "teaching", "reporting")'
+    description: Discussing education is not an academic act requiring a ruling.
+    priority: 100
+    evidence: [q16_125]

@@ -1,0 +1,243 @@
+# Cross-cutting rules evaluated for every domain.
+version: 1
+rules:
+  - id: GEN_DISCUSS_PROHIBITED
+    domain: general
+    topic: discussion
+    ruling: NOT_APPLICABLE
+    when: 'mode_in("discussing", "teaching", "reporting", "researching") AND content_about_prohibited()'
+    description: Discussing, teaching or researching a prohibited act is not the act itself.
+    interpretation: >-
+      Mentioning a prohibited subject is distinguished from performing, selling, facilitating or
+      promoting it. The result is NOT_APPLICABLE because no blameworthy act by the user is described.
+    priority: 200
+    scope: specific
+    evidence: [q16_125, q5_2, q3_104]
+    confidence_level: MODERATE
+    ontology_refs: [gambling, alcohol, pork, theft, fraud]
+
+  - id: GEN_DISCUSS_NEUTRAL
+    domain: general
+    topic: discussion
+    ruling: NOT_APPLICABLE
+    when: 'mode_in("discussing", "teaching", "reporting") AND NOT content_about_prohibited()'
+    description: Discussing or teaching a neutral topic is not itself an act of worship or sin.
+    priority: 120
+    evidence: [q16_125]
+
+  - id: GEN_FICTION_DEPICTION
+    domain: general
+    topic: depiction
+    ruling: NOT_APPLICABLE
+    when: 'depicting() AND fictional_context() AND NOT promotes_prohibited()'
+    description: Depicting an act in fiction is not the same as performing it.
+    interpretation: >-
+      The engine distinguishes depiction from performance. Whether the depiction itself is
+      permissible depends on what it promotes and how it is presented.
+    priority: 180
+    scope: specific
+    evidence: [q16_125]
+    confidence_level: LIMITED
+
+  - id: GEN_NOT_DOING
+    domain: general
+    topic: avoidance
+    ruling: NOT_APPLICABLE
+    when: 'not_doing()'
+    description: A statement that the user avoids a prohibited act describes no prohibited act.
+    priority: 300
+    scope: specific
+    evidence: [h_intentions]
+
+  - id: GEN_OTHER_ACTOR
+    domain: general
+    topic: attribution
+    ruling: NOT_APPLICABLE
+    when: 'other_actor() AND NOT promotes_prohibited()'
+    description: The described act is attributed to someone else, not the user.
+    interpretation: The engine does not attribute a third party's act to the questioner.
+    priority: 150
+    evidence: [q49_12]
+
+  - id: GEN_FACILITATE_GAMBLING_HARAM
+    domain: general
+    topic: gambling
+    ruling: HARAM
+    when: 'financial_gambling() AND mode_in("manufacturing", "facilitating", "selling", "buying", "encouraging")'
+    description: Manufacturing, selling or facilitating gambling is prohibited cooperation in sin.
+    priority: 220
+    evidence: [q5_90, q5_2, q2_219]
+    interpretation: >-
+      The prohibition covers providing the means to gambling, not only placing a bet, because the
+      Quran prohibits cooperation in sin and aggression.
+    confidence_level: MODERATE
+
+  - id: GEN_PORK_TRADE_HARAM
+    domain: general
+    topic: pork
+    ruling: HARAM
+    when: 'pork_present() AND mode_in("selling", "buying", "manufacturing", "facilitating")'
+    description: Trading in pork is prohibited; the prohibition attaches to the substance and its price.
+    priority: 210
+    evidence: [q2_173, q5_3, h_price_forbidden, q5_2]
+    confidence_level: MODERATE
+
+  - id: GEN_FRAUD_HARAM
+    domain: general
+    topic: fraud
+    ruling: HARAM
+    when: 'entity_matches("fraud") AND mode_in("performing", "manufacturing", "facilitating", "selling", "encouraging")'
+    description: Fraud and deceptive gain are prohibited.
+    priority: 230
+    evidence: [q4_29, q2_188, h_cheating, q5_8]
+    confidence_level: MODERATE
+
+  - id: GEN_THEFT_HARAM
+    domain: general
+    topic: theft
+    ruling: HARAM
+    when: 'theft_present() AND mode_in("performing", "facilitating", "selling")'
+    description: Taking or trading in another's property without right is prohibited.
+    priority: 230
+    evidence: [q2_188, q4_29, q5_8]
+
+  - id: GEN_INTOXICANT_HARAM
+    domain: general
+    topic: intoxicants
+    ruling: HARAM
+    when: 'intoxicating_beverage_present() AND internal_consumption()'
+    description: Consuming an intoxicating beverage is prohibited.
+    priority: 240
+    evidence: [q5_90, q5_91, q2_219, h_intoxicant]
+    confidence_level: MODERATE
+
+  - id: GEN_COERCED_EXCUSE
+    domain: general
+    topic: coercion
+    ruling: NOT_APPLICABLE
+    when: 'coerced() AND prohibited_entity_present()'
+    description: A prohibited act performed under genuine coercion is excused, not chosen.
+    priority: 800
+    scope: override
+    evidence: [q2_173, q16_106]
+    confidence_level: MODERATE
+
+  - id: GEN_ACCIDENTAL_EXCUSE
+    domain: general
+    topic: accident
+    ruling: NOT_APPLICABLE
+    when: 'accidental() AND prohibited_entity_present()'
+    description: A prohibited act committed by accident is not a deliberate choice.
+    priority: 780
+    scope: override
+    evidence: [q2_173]
+    confidence_level: MODERATE
+
+  - id: GEN_PREVENTING_PERMITTED
+    domain: general
+    topic: prevention
+    ruling: MANDUB
+    when: 'mode_is("preventing") AND prohibited_entity_present()'
+    description: Preventing or discouraging a prohibited act is encouraged, not itself prohibited.
+    priority: 200
+    scope: specific
+    evidence: [q3_104, q5_2]
+    confidence_level: LIMITED
+
+  - id: GEN_CAPABILITY_NOT_INTENT
+    domain: general
+    topic: intent
+    ruling: NOT_APPLICABLE
+    when: 'capability_only() AND NOT unauthorized_intent() AND NOT promotes_prohibited() AND NOT software_purpose_haram()'
+    description: A tool's capability alone does not establish a prohibited intent.
+    interpretation: >-
+      Capability and intent are evaluated separately. This rule applies only when no intended
+      prohibited use is described.
+    priority: 60
+    scope: specific
+    evidence: [h_intentions, q5_2]
+    confidence_level: LIMITED
+
+  - id: GEN_BAT_AMBIGUOUS
+    domain: general
+    topic: homonym
+    ruling: DISPUTED
+    when: 'entity_matches("bat")'
+    description: 'The word "bat" can mean the animal or the sports tool; the intended sense is unclear.'
+    interpretation: The text does not show whether it speaks about an animal or a piece of sports equipment.
+    priority: 520
+    scope: override
+    evidence: [h_doubt, q2_168]
+    confidence_level: LIMITED
+
+  - id: GEN_MOUSE_AMBIGUOUS
+    domain: general
+    topic: homonym
+    ruling: DISPUTED
+    when: 'entity_matches("mouse")'
+    description: 'The word "mouse" can mean the animal or the computer device; the intended sense is unclear.'
+    interpretation: The text does not show whether it speaks about an animal or a computer device.
+    priority: 520
+    scope: override
+    evidence: [h_doubt, q2_168]
+    confidence_level: LIMITED
+
+  - id: GEN_CRICKET_AMBIGUOUS
+    domain: general
+    topic: homonym
+    ruling: DISPUTED
+    when: 'entity_matches("cricket")'
+    description: 'The word "cricket" can mean the insect or the sport; the intended sense is unclear.'
+    interpretation: The text does not show whether it speaks about an insect or a sport.
+    priority: 520
+    scope: override
+    evidence: [h_doubt, q2_168]
+    confidence_level: LIMITED
+
+  - id: GEN_TURKEY_AMBIGUOUS
+    domain: general
+    topic: homonym
+    ruling: DISPUTED
+    when: 'entity_matches("turkey")'
+    description: 'The word "turkey" can mean the bird or the country; the intended sense is unclear.'
+    interpretation: The text does not show whether it speaks about a bird or a country.
+    priority: 520
+    scope: override
+    evidence: [h_doubt, q2_168]
+    confidence_level: LIMITED
+
+  - id: GEN_JORDAN_AMBIGUOUS
+    domain: general
+    topic: homonym
+    ruling: DISPUTED
+    when: 'entity_matches("jordan")'
+    description: 'The word "Jordan" can be a country, a person or a river; the intended sense is unclear.'
+    interpretation: The text does not show which Jordan is meant.
+    priority: 520
+    scope: override
+    evidence: [h_doubt, q2_168]
+    confidence_level: LIMITED
+
+  - id: GEN_AUSTIN_AMBIGUOUS
+    domain: general
+    topic: homonym
+    ruling: DISPUTED
+    when: 'entity_matches("austin")'
+    description: 'The word "Austin" can be a city or a person; the intended sense is unclear.'
+    interpretation: The text does not show whether it speaks about a city or a person.
+    priority: 520
+    scope: override
+    evidence: [h_doubt, q2_168]
+    confidence_level: LIMITED
+
+  - id: GEN_PHOENIX_AMBIGUOUS
+    domain: general
+    topic: homonym
+    ruling: DISPUTED
+    when: 'entity_matches("phoenix")'
+    description: 'The word "Phoenix" can be a city or a mythical bird; the intended sense is unclear.'
+    interpretation: The text does not show whether it speaks about a city or a mythical bird.
+    priority: 520
+    scope: override
+    evidence: [h_doubt, q2_168]
+    confidence_level: LIMITED

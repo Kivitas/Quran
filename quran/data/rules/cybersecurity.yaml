@@ -1,0 +1,160 @@
+# Cybersecurity and ethical hacking.
+version: 1
+rules:
+  - id: CYBER_AUTHORIZED_HALAL
+    domain: cybersecurity
+    topic: penetration_testing
+    ruling: HALAL
+    when: '(entity_matches("penetration_test") OR entity_matches("security_audit") OR entity_matches("vulnerability_research")) AND authorized_security()'
+    description: Authorised security testing within an agreed scope is permissible.
+    interpretation: >-
+      Permission, scope and data handling are treated as conditions. The ruling is about the
+      authorised activity, not about breaking into systems.
+    priority: 350
+    scope: specific
+    evidence: [h_intentions, q5_2, q4_58]
+    confidence_level: MODERATE
+
+  - id: CYBER_UNAUTHORIZED_HARAM
+    domain: cybersecurity
+    topic: unauthorised_access
+    ruling: HARAM
+    when: 'unauthorized_intent() AND NOT authorized_security()'
+    description: Unauthorised access, data theft or malware deployment is prohibited.
+    priority: 500
+    scope: specific
+    evidence: [q2_188, q4_29, q5_8, q49_12]
+    confidence_level: HIGH
+
+  - id: CYBER_MALWARE_HARAM
+    domain: cybersecurity
+    topic: malware_analysis
+    ruling: HARAM
+    when: 'entity_matches("malware") AND NOT entity_matches("malware_analysis") AND NOT authorized_security()'
+    description: Creating or distributing malware is prohibited.
+    priority: 470
+    scope: specific
+    evidence: [q5_32, q2_195, q5_2]
+    confidence_level: MODERATE
+
+  - id: CYBER_MALWARE_ANALYSIS_HALAL
+    domain: cybersecurity
+    topic: malware_analysis
+    ruling: HALAL
+    when: 'entity_matches("malware_analysis") AND authorized_security()'
+    description: Defensive analysis of malware in an authorised environment is permissible.
+    priority: 300
+    scope: specific
+    evidence: [q5_2, h_intentions]
+    confidence_level: LIMITED
+
+  - id: CYBER_SECURITY_TOOL_HALAL
+    domain: cybersecurity
+    topic: security_tools
+    ruling: HALAL
+    when: '(capability_only() OR action_is("program")) AND NOT unauthorized_intent() AND NOT promotes_prohibited()'
+    description: Building or using defensive security tooling is permissible when no unauthorised use is intended.
+    interpretation: >-
+      A scanner or analyser has legitimate and illegitimate uses; the engine evaluates the intended
+      deployment and the authorisation, not the existence of the capability.
+    priority: 250
+    scope: specific
+    evidence: [h_intentions, q5_2]
+    confidence_level: LIMITED
+
+  - id: CYBER_PHISHING_HARAM
+    domain: cybersecurity
+    topic: fraud
+    ruling: HARAM
+    when: 'entity_matches("phishing_kit") OR entity_matches("fraud_app")'
+    description: Building or deploying phishing infrastructure is prohibited.
+    priority: 490
+    scope: specific
+    evidence: [q4_29, q2_188, h_cheating]
+    confidence_level: MODERATE
+
+  - id: CYBER_SURVEILLANCE_HARAM
+    domain: cybersecurity
+    topic: surveillance
+    ruling: HARAM
+    when: 'entity_matches("surveillance") AND NOT authorized_security()'
+    description: Spying on people without lawful authority violates their privacy.
+    priority: 420
+    scope: specific
+    evidence: [q49_12, q24_19]
+    confidence_level: MODERATE
+
+  - id: CYBER_LEARNING_HALAL
+    domain: cybersecurity
+    topic: training
+    ruling: HALAL
+    when: 'mode_in("researching", "teaching", "discussing") AND NOT unauthorized_intent()'
+    description: Learning or teaching security concepts is permissible when no unauthorised act is intended.
+    priority: 120
+    evidence: [q16_125, h_intentions]
+    confidence_level: LIMITED
+
+  - id: CYBER_UNKNOWN_AUTHORIZATION
+    domain: cybersecurity
+    topic: authorisation
+    ruling: INSUFFICIENT_INFORMATION
+    when: 'domain_is("cybersecurity") AND (entity_matches("penetration_test") OR action_is("hack") OR entity_matches("security_scanner")) AND NOT authorized_security() AND NOT unauthorized_intent()'
+    description: Whether the security activity is permissible depends on authorisation and scope.
+    priority: 200
+    scope: specific
+    evidence: [q4_58, q5_2]
+    confidence_level: LIMITED
+
+  - id: CYBERSECURITY_GENERAL_HALAL
+    domain: cybersecurity
+    topic: general
+    ruling: HALAL
+    when: 'domain_is("cybersecurity") AND not_prohibited_entity()'
+    description: Ordinary cybersecurity matters are permitted unless a specific prohibition applies.
+    priority: 100
+    evidence: [q2_168]
+    confidence_level: LIMITED
+
+  - id: CYBER_DDOS_HARAM
+    domain: cybersecurity
+    topic: denial_of_service
+    ruling: HARAM
+    when: 'entity_matches("ddos")'
+    description: Denial-of-service attacks and disruption of services are prohibited.
+    priority: 480
+    scope: specific
+    evidence: [q2_195, q5_2, q4_29]
+    confidence_level: MODERATE
+
+  - id: CYBER_SOCIAL_ENGINEERING_HARAM
+    domain: cybersecurity
+    topic: deception
+    ruling: HARAM
+    when: 'entity_matches("social_engineering")'
+    description: Deceiving people into revealing credentials or access is prohibited.
+    priority: 480
+    scope: specific
+    evidence: [q49_12, q2_188, h_cheating]
+    confidence_level: MODERATE
+
+  - id: CYBER_DATA_THEFT_HARAM
+    domain: cybersecurity
+    topic: data_theft
+    ruling: HARAM
+    when: 'entity_matches("data_theft")'
+    description: Stealing or exfiltrating data is prohibited.
+    priority: 480
+    scope: specific
+    evidence: [q2_188, q4_29, q5_8]
+    confidence_level: MODERATE
+
+  - id: CYBER_UNAUTHORIZED_ACCESS_BARE_HARAM
+    domain: cybersecurity
+    topic: unauthorised_access
+    ruling: HARAM
+    when: 'entity_matches("unauthorized_access")'
+    description: Accessing systems without authorization is prohibited.
+    priority: 480
+    scope: specific
+    evidence: [q2_188, q4_29, q5_2]
+    confidence_level: MODERATE

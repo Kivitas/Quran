@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quran"
+version = "0.4.0"
+description = "Deterministic Islamic contextual reasoning engine (PORK: Predicate-Oriented Religious Knowledge)"
+readme = { file = "README.md", content-type = "text/markdown" }
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Kivitas" }]
+maintainers = [{ name = "Kivitas" }]
+keywords = ["islamic", "fiqh", "reasoning", "rule-engine", "knowledge-graph", "nlp"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Operating System :: OS Independent",
+  "Topic :: Religion",
+  "Topic :: Text Processing :: Linguistic",
+]
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "pytest-cov>=4.1", "mypy>=1.8", "ruff>=0.4"]
+
+[project.scripts]
+quran = "quran.integrations.cli:main"
+
+[project.urls]
+Documentation = "https://github.com/kivitas"
+
+[tool.setuptools.packages.find]
+include = ["quran*"]
+
+[tool.setuptools.package-data]
+quran = ["data/**/*.yaml", "py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["quran/tests"]
+addopts = "-q"
+filterwarnings = ["error::DeprecationWarning:quran.*"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = false
+warn_unused_ignores = true
+warn_redundant_casts = true
+check_untyped_defs = true
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

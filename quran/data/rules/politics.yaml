@@ -1,0 +1,63 @@
+# Politics, governance and civic participation.
+version: 1
+rules:
+  - id: POL_CORRUPTION_HARAM
+    domain: politics
+    topic: governance
+    ruling: HARAM
+    when: 'entity_matches("corruption") OR entity_matches("bribery")'
+    description: Corruption, bribery and embezzlement of public funds are prohibited.
+    priority: 450
+    scope: specific
+    evidence: [q2_188, q4_58, q4_135]
+    confidence_level: MODERATE
+
+  - id: POL_VOTING_DISPUTED
+    domain: politics
+    topic: voting
+    ruling: DISPUTED
+    when: 'entity_matches("voting")'
+    description: Participation in elections is assessed by context, candidates and consequences.
+    priority: 240
+    evidence: [q5_8, q4_135]
+    confidence_level: LIMITED
+
+  - id: POL_PUBLIC_OFFICE_DISPUTED
+    domain: politics
+    topic: public_office
+    ruling: DISPUTED
+    when: 'entity_matches("public_office")'
+    description: Accepting public office is assessed by capability, justice and the risk of wrongdoing.
+    priority: 230
+    evidence: [q4_58, q4_135]
+    confidence_level: LIMITED
+
+  - id: POL_WAR_DISPUTED
+    domain: politics
+    topic: war
+    ruling: DISPUTED
+    when: 'entity_matches("war")'
+    description: Armed conflict is governed by strict rules; participation requires lawful authority and just cause.
+    priority: 260
+    evidence: [q2_195, q5_32, q5_8]
+    confidence_level: LIMITED
+
+  - id: POL_ACTIVISM_HALAL
+    domain: politics
+    topic: activism
+    ruling: HALAL
+    when: 'entity_matches("activism") AND NOT harm_present() AND NOT deception_present()'
+    description: Peaceful activism for justice is permitted.
+    priority: 180
+    evidence: [q3_104, q16_90, q5_8]
+    confidence_level: LIMITED
+
+  - id: POLITICS_GENERAL_HALAL
+    domain: politics
+    topic: general
+    ruling: HALAL
+    when: 'domain_is("politics") AND not_prohibited_entity()'
+    description: Ordinary politics matters are permitted unless a specific prohibition applies.
+    priority: 100
+    evidence: [q2_168]
+    confidence_level: LIMITED

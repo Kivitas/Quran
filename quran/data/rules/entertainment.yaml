@@ -1,0 +1,144 @@
+# Entertainment and media.
+version: 1
+rules:
+  - id: ENT_MUSIC_DISPUTED
+    domain: entertainment
+    topic: music
+    ruling: DISPUTED
+    when: 'entity_matches("music") OR entity_matches("musical_instrument")'
+    description: Music and instruments are subject to recognised scholarly disagreement.
+    interpretation: >-
+      Positions range from prohibition of instruments to conditional permissibility. Content,
+      context and purpose matter, and the engine does not resolve the disagreement.
+    priority: 240
+    evidence:
+      - type: SCHOLARLY
+        reference: Cross-school summaries on music (see jurisprudence/disagreement.py)
+        verified: false
+        school: maliki
+    confidence_level: LIMITED
+    ontology_refs: [music, musical_instrument]
+
+  - id: ENT_FILM_DISPUTED
+    domain: entertainment
+    topic: film
+    ruling: DISPUTED
+    when: 'entity_matches("film") AND mode_in("observing", "performing")'
+    description: Film and series are assessed by content, context and what they promote.
+    priority: 220
+    evidence: [q24_19, q16_125]
+    confidence_level: LIMITED
+
+  - id: ENT_GAME_HALAL
+    domain: entertainment
+    topic: games
+    ruling: HALAL
+    when: 'entity_matches("video_game") AND NOT gambling_involvement() AND NOT promotes_prohibited()'
+    description: Playing a video game is permissible when it contains no gambling or prohibited promotion.
+    priority: 200
+    evidence: [q2_168, h_silence_pardon]
+    confidence_level: LIMITED
+
+  - id: ENT_GAME_GAMBLING_DISPUTED
+    domain: entertainment
+    topic: games
+    ruling: DISPUTED
+    when: 'entity_matches("video_game") AND ambiguity_present("gambling_involvement")'
+    description: Games with paid random rewards or gambling mechanics require separate assessment.
+    priority: 300
+    scope: specific
+    evidence: [q5_90, q2_219]
+    confidence_level: LIMITED
+
+  - id: ENT_FICTION_HALAL
+    domain: entertainment
+    topic: fiction
+    ruling: NOT_APPLICABLE
+    when: 'entity_matches("fiction") AND depicting() AND NOT promotes_prohibited()'
+    description: Writing fiction is not the same as performing the acts it describes.
+    priority: 260
+    scope: specific
+    evidence: [q16_125]
+    confidence_level: LIMITED
+
+  - id: ENT_PROMOTION_HARAM
+    domain: entertainment
+    topic: promotion
+    ruling: HARAM
+    when: 'promotes_prohibited() AND content_about_prohibited()'
+    description: Content that promotes a prohibited act is not merely depicting it.
+    priority: 380
+    scope: specific
+    evidence: [q5_2, q24_19]
+    confidence_level: MODERATE
+
+  - id: ENT_DANCE_DISPUTED
+    domain: entertainment
+    topic: dance
+    ruling: DISPUTED
+    when: 'entity_matches("dance")'
+    description: Dance is assessed by context, gender interaction and modesty; schools differ.
+    priority: 210
+    evidence:
+      - type: SCHOLARLY
+        reference: Cross-school summaries on dance and music
+        verified: false
+    confidence_level: LIMITED
+
+  - id: ENT_PHOTOGRAPHY_DISPUTED
+    domain: entertainment
+    topic: visual_arts
+    ruling: DISPUTED
+    when: 'entity_matches("photography") OR entity_matches("drawing")'
+    description: Photography and figurative art are subject to classical disagreement.
+    priority: 200
+    evidence:
+      - type: SCHOLARLY
+        reference: Classical and contemporary discussions of image-making
+        verified: false
+    confidence_level: LIMITED
+
+  - id: ENT_CONTENT_CREATION_HALAL
+    domain: entertainment
+    topic: streaming
+    ruling: HALAL
+    when: 'entity_matches("content_creation") AND NOT promotes_prohibited() AND NOT deception_present()'
+    description: Creating permissible content is a lawful activity.
+    priority: 150
+    evidence: [q2_168, q5_2]
+    confidence_level: LIMITED
+
+  - id: ENT_PORNOGRAPHY_HARAM
+    domain: entertainment
+    topic: pornography
+    ruling: HARAM
+    when: 'topic_is("pornography") AND mode_in("performing", "observing", "buying", "facilitating", "manufacturing")'
+    description: Producing, distributing or viewing pornography is prohibited.
+    priority: 430
+    scope: specific
+    evidence: [q24_31, q17_32]
+    confidence_level: MODERATE
+
+  - id: ENT_OBSERVING_NOT_EQUIVALENT
+    domain: entertainment
+    topic: consumption
+    ruling: NOT_APPLICABLE
+    when: 'mode_is("observing") AND (entity_matches("film") OR entity_matches("anime") OR entity_matches("video_game"))'
+    description: Watching or playing is not equivalent to performing the acts depicted.
+    interpretation: >-
+      The engine treats observation as a distinct act. The content itself may still be subject to
+      separate conditions, which are reported in the explanation.
+    priority: 180
+    scope: specific
+    evidence: [q16_125]
+    confidence_level: LIMITED
+
+  - id: ENTERTAINMENT_GENERAL_HALAL
+    domain: entertainment
+    topic: general
+    ruling: HALAL
+    when: 'domain_is("entertainment") AND not_prohibited_entity()'
+    description: Ordinary entertainment matters are permitted unless a specific prohibition applies.
+    priority: 100
+    evidence: [q2_168]
+    confidence_level: LIMITED

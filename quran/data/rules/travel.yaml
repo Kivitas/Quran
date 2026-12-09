@@ -1,0 +1,32 @@
+# Travel and tourism.
+version: 1
+rules:
+  - id: TRAVEL_TOURISM_HALAL
+    domain: travel
+    topic: tourism
+    ruling: HALAL
+    when: 'entity_matches("tourism") AND NOT promotes_prohibited()'
+    description: Travel and tourism are permitted when they do not involve prohibited acts.
+    priority: 160
+    evidence: [q2_168, q5_8]
+    confidence_level: LIMITED
+
+  - id: TRAVEL_PILGRIMAGE_MANDUB
+    domain: travel
+    topic: pilgrimage_travel
+    ruling: MANDUB
+    when: 'entity_matches("pilgrimage_travel")'
+    description: Travel for Hajj or Umrah is recommended and carries its own obligations.
+    priority: 240
+    evidence: [q3_97]
+    confidence_level: MODERATE
+
+  - id: TRAVEL_GENERAL_HALAL
+    domain: travel
+    topic: logistics
+    ruling: HALAL
+    when: 'domain_is("travel") AND not_prohibited_entity()'
+    description: Ordinary travel arrangements are permitted.
+    priority: 100
+    evidence: [q2_168]
+    confidence_level: LIMITED

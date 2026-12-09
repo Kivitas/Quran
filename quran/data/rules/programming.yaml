@@ -1,0 +1,125 @@
+# Software development.
+version: 1
+rules:
+  - id: PROG_GAMBLING_SOFTWARE_HARAM
+    domain: programming
+    topic: gambling_software
+    ruling: HARAM
+    when: 'software_purpose_is("gambling") AND mode_in("manufacturing", "performing", "selling", "facilitating", "encouraging")'
+    description: Building or selling software whose purpose is gambling is prohibited facilitation.
+    priority: 480
+    scope: specific
+    evidence: [q5_90, q5_2, q2_219]
+    confidence_level: MODERATE
+    ontology_refs: [gambling_app, gambling]
+
+  - id: PROG_FRAUD_SOFTWARE_HARAM
+    domain: programming
+    topic: fraud_software
+    ruling: HARAM
+    when: 'software_purpose_is("fraud")'
+    description: Software designed to defraud or deceive is prohibited.
+    priority: 490
+    scope: specific
+    evidence: [q4_29, q2_188, h_cheating]
+    confidence_level: MODERATE
+
+  - id: PROG_SECURITY_TOOL_HALAL
+    domain: programming
+    topic: security_software
+    ruling: HALAL
+    when: '(entity_matches("security_scanner") OR entity_matches("security_audit")) AND capability_only() AND NOT unauthorized_intent()'
+    description: Building a defensive security tool is permissible when its use is authorised.
+    interpretation: >-
+      Capability is not the same as intent. The ruling is conditional on lawful, authorised use and
+      does not cover deploying the tool against systems without permission.
+    priority: 300
+    scope: specific
+    evidence: [h_intentions, q5_2]
+    confidence_level: LIMITED
+
+  - id: PROG_UNAUTHORIZED_ACCESS_HARAM
+    domain: programming
+    topic: cybersecurity
+    ruling: HARAM
+    when: 'domain_is("programming") AND unauthorized_intent() AND NOT authorized_security()'
+    description: Writing software to gain unauthorised access or exfiltrate data is prohibited.
+    priority: 460
+    scope: specific
+    evidence: [q2_188, q4_29, q5_8]
+    confidence_level: MODERATE
+
+  - id: PROG_INTEREST_CALCULATOR_DISPUTED
+    domain: programming
+    topic: interest_calculator
+    ruling: DISPUTED
+    when: 'software_purpose_is("interest") AND interest_calculation_only()'
+    description: A calculator for interest is not a riba contract, but facilitating riba is debated.
+    interpretation: >-
+      The engine distinguishes calculation and education from processing loans, originating credit
+      or advising clients. Scholars differ on how far the prohibition of cooperation extends.
+    priority: 340
+    scope: override
+    evidence: [q2_275, q5_2, h_riba_participants]
+    confidence_level: LIMITED
+
+  - id: PROG_ECOMMERCE_HALAL
+    domain: programming
+    topic: ecommerce
+    ruling: HALAL
+    when: 'software_purpose_is("ecommerce") AND NOT pork_present() AND NOT financial_gambling()'
+    description: Building an online shop for permissible products is permitted.
+    priority: 260
+    evidence: [q2_275, q4_29]
+    confidence_level: MODERATE
+
+  - id: PROG_PIRACY_HARAM
+    domain: programming
+    topic: licensing
+    ruling: HARAM
+    when: 'entity_matches("piracy")'
+    description: Using or distributing pirated software violates property and contract rights.
+    priority: 400
+    scope: specific
+    evidence: [q4_29, q2_188, h_cheating]
+    confidence_level: MODERATE
+
+  - id: PROG_OPEN_SOURCE_HALAL
+    domain: programming
+    topic: licensing
+    ruling: HALAL
+    when: 'entity_matches("open_source") AND mode_in("performing", "manufacturing")'
+    description: Writing or using open-source software under its licence is permissible.
+    priority: 200
+    evidence: [q4_29, h_trust]
+    confidence_level: LIMITED
+
+  - id: PROG_GENERAL_HALAL
+    domain: programming
+    topic: development
+    ruling: HALAL
+    when: 'domain_is("programming") AND mode_in("manufacturing", "performing") AND NOT software_purpose_haram() AND NOT facilitates_prohibited() AND NOT unauthorized_intent()'
+    description: Ordinary software development with no prohibited purpose is permissible.
+    priority: 150
+    evidence: [q2_168, q4_29, h_silence_pardon]
+    confidence_level: MODERATE
+
+  - id: PROG_DATA_TRACKING_DISPUTED
+    domain: programming
+    topic: privacy
+    ruling: DISPUTED
+    when: 'domain_is("programming") AND data_privacy_risk() AND NOT consent_present()'
+    description: Tracking or surveilling users without consent raises a recognised privacy concern.
+    priority: 320
+    scope: specific
+    evidence: [q49_12, q24_19]
+    confidence_level: LIMITED
+
+  - id: PROG_DISCUSS_SOFTWARE
+    domain: programming
+    topic: discussion
+    ruling: NOT_APPLICABLE
+    when: 'mode_in("discussing", "teaching", "researching", "reporting") AND domain_is("programming")'
+    description: Discussing or teaching software development is not itself a prohibited act.
+    priority: 100
+    evidence: [q16_125]

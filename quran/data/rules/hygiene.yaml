@@ -1,0 +1,48 @@
+# Hygiene products, including alcohol-based preparations.
+version: 1
+rules:
+  - id: HYGIENE_ALCOHOL_EXTERNAL_HALAL
+    domain: hygiene
+    topic: alcohol_products
+    ruling: HALAL
+    when: 'domain_is("hygiene") AND external_use() AND has_property("intoxicant")'
+    description: External use of an alcohol-based cleaning or sanitising product is permitted.
+    interpretation: >-
+      The prohibition of khamr concerns intoxicating drinks and intoxication. External use as a
+      solvent or disinfectant is a different act, and contemporary scholars widely permit it.
+    priority: 340
+    scope: specific
+    evidence: [q5_90, q2_219]
+    confidence_level: MODERATE
+    ontology_refs: [hand_sanitiser, ethanol, alcohol]
+
+  - id: HYGIENE_ALCOHOL_PRODUCT_DISPUTED
+    domain: hygiene
+    topic: alcohol_products
+    ruling: DISPUTED
+    when: 'domain_is("hygiene") AND has_property("intoxicant") AND NOT external_use()'
+    description: Whether an alcohol-containing product is pure or permissible is disputed when its use is unclear.
+    priority: 240
+    evidence: [q5_90]
+    confidence_level: LIMITED
+
+  - id: HYGIENE_GENERAL_HALAL
+    domain: hygiene
+    topic: cleaning
+    ruling: HALAL
+    when: 'domain_is("hygiene") AND not_prohibited_entity()'
+    description: Ordinary cleaning and personal hygiene are permitted.
+    priority: 140
+    evidence: [q2_168, q7_31]
+    confidence_level: MODERATE
+
+  - id: HYGIENE_INTOXICANT_CONSUMPTION_HARAM
+    domain: hygiene
+    topic: alcohol_products
+    ruling: HARAM
+    when: 'intoxicant_consumption()'
+    description: Drinking an alcohol-based product is prohibited regardless of its packaging.
+    priority: 450
+    scope: specific
+    evidence: [q5_90, h_intoxicant]
+    confidence_level: MODERATE

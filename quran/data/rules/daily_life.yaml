@@ -1,0 +1,87 @@
+# Everyday activities.
+version: 1
+rules:
+  - id: DAILY_SLEEP_HALAL
+    domain: daily_life
+    topic: sleep
+    ruling: HALAL
+    when: 'entity_matches("sleep")'
+    description: Rest and sleep are permitted.
+    priority: 160
+    evidence: [q2_168]
+    confidence_level: LIMITED
+
+  - id: DAILY_SHOPPING_HALAL
+    domain: daily_life
+    topic: shopping
+    ruling: HALAL
+    when: 'entity_matches("shopping") AND NOT pork_present() AND NOT intoxicating_beverage_present() AND NOT financial_gambling()'
+    description: Ordinary shopping for permissible goods is lawful.
+    priority: 180
+    evidence: [q2_275, q4_29]
+    confidence_level: LIMITED
+
+  - id: DAILY_PETS_HALAL
+    domain: daily_life
+    topic: pets
+    ruling: HALAL
+    when: 'entity_matches("pets") AND NOT animal_welfare_issue()'
+    description: Keeping permissible animals is lawful with proper care.
+    priority: 160
+    evidence: [q16_90]
+    confidence_level: LIMITED
+
+  - id: DAILY_GIFT_MANDUB
+    domain: daily_life
+    topic: celebrations
+    ruling: MANDUB
+    when: 'entity_matches("gift")'
+    description: Giving gifts is recommended.
+    priority: 200
+    evidence: [h_muslim_brother]
+    confidence_level: LIMITED
+
+  - id: DAILY_BIRTHDAY_DISPUTED
+    domain: daily_life
+    topic: celebrations
+    ruling: DISPUTED
+    when: 'entity_matches("birthday")'
+    description: Birthday celebrations are subject to disagreement about imitation and innovation.
+    priority: 240
+    evidence:
+      - type: SCHOLARLY
+        reference: Contemporary discussions of celebrations and imitation
+        verified: false
+    confidence_level: LIMITED
+
+  - id: DAILY_SMOKING_DISPUTED
+    domain: daily_life
+    topic: smoking
+    ruling: DISPUTED
+    when: 'smoking_present()'
+    description: Smoking is assessed by harm; most contemporary authorities prohibit or strongly discourage it.
+    priority: 300
+    scope: override
+    evidence: [q2_195, h_no_harm]
+    confidence_level: LIMITED
+
+  - id: DAILY_DOG_PET_DISPUTED
+    domain: daily_life
+    topic: pets
+    ruling: DISPUTED
+    when: 'entity_matches("pets") AND NOT working_dog()'
+    description: Keeping a dog for guarding, hunting or similar need is permitted; keeping one as a pet is debated.
+    priority: 260
+    scope: override
+    evidence: [h_dog]
+    confidence_level: LIMITED
+
+  - id: DAILY_GENERAL_MUBAH
+    domain: daily_life
+    topic: routine
+    ruling: MUBAH
+    when: 'domain_is("daily_life") AND mode_is("performing") AND NOT theft_present() AND NOT deception_present() AND NOT promotes_prohibited()'
+    description: Neutral everyday activity is permitted.
+    priority: 100
+    evidence: [q2_168, h_silence_pardon]
+    confidence_level: LIMITED

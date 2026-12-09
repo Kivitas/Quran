@@ -1,0 +1,96 @@
+# Business and commerce.
+version: 1
+rules:
+  - id: BUS_HARAM_GOODS_HARAM
+    domain: business
+    topic: trade
+    ruling: HARAM
+    when: 'mode_in("selling", "buying", "manufacturing", "facilitating") AND (pork_present() OR intoxicating_beverage_present() OR financial_gambling())'
+    description: Trading in prohibited goods or gambling services is prohibited.
+    priority: 450
+    scope: specific
+    evidence: [q5_2, q2_173, h_price_forbidden, q5_90]
+    confidence_level: MODERATE
+
+  - id: BUS_BRIBERY_HARAM
+    domain: business
+    topic: ethics
+    ruling: HARAM
+    when: 'entity_matches("bribery")'
+    description: Bribery and kickbacks are prohibited.
+    priority: 440
+    scope: specific
+    evidence: [q2_188, q4_29, q5_8]
+    confidence_level: MODERATE
+
+  - id: BUS_COUNTERFEIT_HARAM
+    domain: business
+    topic: ethics
+    ruling: HARAM
+    when: 'entity_matches("counterfeit_goods")'
+    description: Selling counterfeit goods is deception and theft of another's rights.
+    priority: 430
+    scope: specific
+    evidence: [h_cheating, q4_29]
+    confidence_level: MODERATE
+
+  - id: BUS_PRICE_FIXING_HARAM
+    domain: business
+    topic: ethics
+    ruling: HARAM
+    when: 'entity_matches("price_fixing")'
+    description: Price fixing and cartel behaviour harm the market and consumers.
+    priority: 380
+    evidence: [q4_29, q5_8]
+    confidence_level: LIMITED
+
+  - id: BUS_ECOMMERCE_HALAL
+    domain: business
+    topic: dropshipping
+    ruling: HALAL
+    when: 'entity_matches("ecommerce_platform") AND NOT pork_present() AND NOT financial_gambling() AND NOT deception_present()'
+    description: An online shop selling permissible products is lawful.
+    priority: 220
+    evidence: [q2_275, q4_29]
+    confidence_level: MODERATE
+
+  - id: BUS_TRADE_HALAL
+    domain: business
+    topic: trade
+    ruling: HALAL
+    when: 'domain_is("business") AND mode_in("performing", "selling", "buying") AND NOT promotes_prohibited() AND NOT deception_present() AND NOT theft_present()'
+    description: Ordinary trade in permissible goods is lawful.
+    priority: 160
+    evidence: [q2_275, q4_29, h_best_earning]
+    confidence_level: MODERATE
+
+  - id: BUS_MIXED_INCOME_INSUFFICIENT
+    domain: business
+    topic: income
+    ruling: INSUFFICIENT_INFORMATION
+    when: 'ambiguity_present("income_mix")'
+    description: The ruling depends on the proportion and nature of the disputed income.
+    priority: 600
+    scope: override
+    evidence: [q5_2, q2_42]
+    confidence_level: LIMITED
+
+  - id: BUS_MARKETING_HALAL
+    domain: business
+    topic: marketing
+    ruling: HALAL
+    when: 'entity_matches("marketing") AND NOT promotes_prohibited() AND NOT deception_present()'
+    description: Marketing that is truthful and promotes permissible products is lawful.
+    priority: 150
+    evidence: [q2_42, h_cheating]
+    confidence_level: LIMITED
+
+  - id: BUS_CUSTOMER_SERVICE_HALAL
+    domain: business
+    topic: customer
+    ruling: HALAL
+    when: 'domain_is("business") AND mode_is("performing") AND NOT deception_present() AND NOT promotes_prohibited()'
+    description: Honest customer service is permitted.
+    priority: 110
+    evidence: [q4_58, h_trust]
+    confidence_level: LIMITED

@@ -1,0 +1,107 @@
+# Environmental ethics.
+version: 1
+rules:
+  - id: ENV_POLLUTION_HARAM
+    domain: environment
+    topic: pollution
+    ruling: HARAM
+    when: 'entity_matches("pollution") AND mode_in("performing", "facilitating")'
+    description: Causing pollution and environmental harm without justified cause is prohibited.
+    priority: 380
+    scope: specific
+    evidence: [q7_56, q2_195, h_no_harm]
+    confidence_level: LIMITED
+
+  - id: ENV_WASTE_MAKRUH
+    domain: environment
+    topic: waste
+    ruling: MAKRUH
+    when: 'entity_matches("waste")'
+    description: Waste and extravagance are blameworthy.
+    priority: 260
+    evidence: [q7_31, q25_67]
+    confidence_level: MODERATE
+
+  - id: ENV_ANIMAL_CRUELTY_HARAM
+    domain: environment
+    topic: animals
+    ruling: HARAM
+    when: 'entity_matches("animal_welfare") AND harm_present()'
+    description: Cruelty to animals is prohibited.
+    priority: 400
+    scope: specific
+    evidence: [h_no_harm, q16_90]
+    confidence_level: LIMITED
+
+  - id: ENV_RECYCLING_MANDUB
+    domain: environment
+    topic: waste
+    ruling: MANDUB
+    when: 'entity_matches("recycling")'
+    description: Recycling and stewardship are encouraged.
+    priority: 220
+    evidence: [q7_56, q25_67]
+    confidence_level: LIMITED
+
+  - id: ENVIRONMENT_GENERAL_HALAL
+    domain: environment
+    topic: general
+    ruling: HALAL
+    when: 'domain_is("environment") AND not_prohibited_entity()'
+    description: Ordinary environment matters are permitted unless a specific prohibition applies.
+    priority: 100
+    evidence: [q2_168]
+    confidence_level: LIMITED
+
+  - id: ENV_BAT_ANIMAL_HALAL
+    domain: environment
+    topic: animals
+    ruling: HALAL
+    when: 'entity_matches("bat_animal") AND NOT animal_welfare_issue()'
+    description: Bats are permitted animals; keeping or observing them is allowed with proper care.
+    priority: 180
+    evidence: [q2_168]
+    confidence_level: LIMITED
+
+  - id: ENV_MOUSE_ANIMAL_HALAL
+    domain: environment
+    topic: animals
+    ruling: HALAL
+    when: 'entity_matches("mouse_animal") AND NOT animal_welfare_issue()'
+    description: Mice are permitted animals; keeping or observing them is allowed with proper care.
+    priority: 180
+    evidence: [q2_168]
+    confidence_level: LIMITED
+
+  - id: ENV_CRICKET_INSECT_HALAL
+    domain: environment
+    topic: animals
+    ruling: HALAL
+    when: 'entity_matches("cricket_insect") AND NOT animal_welfare_issue()'
+    description: Crickets are permitted animals; observing or keeping them is allowed with proper care.
+    priority: 180
+    evidence: [q2_168]
+    confidence_level: LIMITED
+
+  - id: ENV_PHOENIX_BIRD_HALAL
+    domain: environment
+    topic: animals
+    ruling: HALAL
+    when: 'entity_matches("phoenix_bird")'
+    description: The mythical phoenix is a story creature; speaking of it or its care carries no prohibition.
+    interpretation: Applies the permitted-sense rubric step 4 in PERMITTED_SENSE_RUBRIC.md.
+    priority: 190
+    evidence: [q2_168]
+    confidence_level: LIMITED
+
+  - id: ENV_PHOENIX_BIRD_NOT_FOOD
+    domain: environment
+    topic: animals
+    ruling: NOT_APPLICABLE
+    when: 'entity_matches("phoenix_bird") AND internal_consumption()'
+    description: A mythical bird is not real food; a question about eating it describes no real act.
+    interpretation: The permitted-sense rubric covers speech about the story creature, not a meal.
+    priority: 260
+    scope: specific
+    evidence: [q2_168]
+    confidence_level: LIMITED

@@ -1,0 +1,90 @@
+# Clothing, adornment and personal appearance.
+version: 1
+rules:
+  - id: CLOTH_SILK_MEN_HARAM
+    domain: clothing
+    topic: silk
+    ruling: HARAM
+    when: 'entity_matches("silk") AND for_men()'
+    description: Wearing silk is prohibited for men.
+    priority: 350
+    scope: specific
+    evidence: [h_silk_men, h_gold_men]
+    confidence_level: MODERATE
+
+  - id: CLOTH_GOLD_MEN_HARAM
+    domain: clothing
+    topic: gold
+    ruling: HARAM
+    when: 'entity_matches("gold") AND for_men()'
+    description: Wearing gold is prohibited for men.
+    priority: 350
+    scope: specific
+    evidence: [h_gold_men]
+    confidence_level: MODERATE
+
+  - id: CLOTH_HIJAB_WAJIB
+    domain: clothing
+    topic: modesty
+    ruling: WAJIB
+    when: 'entity_matches("hijab") AND for_women()'
+    description: Modest covering is obligatory for women according to the explicit texts.
+    priority: 320
+    scope: specific
+    evidence: [q24_31, q33_59]
+    confidence_level: MODERATE
+
+  - id: CLOTH_TATTOO_DISPUTED
+    domain: clothing
+    topic: grooming
+    ruling: DISPUTED
+    when: 'entity_matches("tattoo")'
+    description: Tattooing is subject to recognised disagreement and is generally discouraged or prohibited.
+    priority: 250
+    evidence:
+      - type: SCHOLARLY
+        reference: Cross-school summaries on tattooing
+        verified: false
+    confidence_level: LIMITED
+
+  - id: CLOTH_PERFUME_ALCOHOL_DISPUTED
+    domain: clothing
+    topic: perfume
+    ruling: DISPUTED
+    when: 'entity_matches("perfume") AND has_property("intoxicant")'
+    description: Alcohol-based perfume is debated; external use and the nature of the alcohol matter.
+    priority: 260
+    evidence: [q5_90]
+    confidence_level: LIMITED
+
+  - id: CLOTH_SILK_GENDER_INSUFFICIENT
+    domain: clothing
+    topic: silk
+    ruling: INSUFFICIENT_INFORMATION
+    when: 'entity_matches("silk") AND gender_unspecified()'
+    description: Silk is permitted for women and prohibited for men in the recognised reports; the wearer is not stated.
+    priority: 400
+    scope: specific
+    evidence: [h_silk_men]
+    confidence_level: LIMITED
+
+  - id: CLOTH_GOLD_GENDER_INSUFFICIENT
+    domain: clothing
+    topic: gold
+    ruling: INSUFFICIENT_INFORMATION
+    when: 'entity_matches("gold") AND gender_unspecified()'
+    description: Gold is permitted for women and prohibited for men; the wearer is not stated.
+    priority: 400
+    scope: specific
+    evidence: [h_gold_men]
+    confidence_level: LIMITED
+
+  - id: CLOTH_GENERAL_HALAL
+    domain: clothing
+    topic: clothing
+    ruling: HALAL
+    when: 'domain_is("clothing") AND not_prohibited_entity()'
+    description: Clothing is permitted unless a specific prohibition applies.
+    priority: 120
+    evidence: [q2_168, q7_31]
+    confidence_level: LIMITED

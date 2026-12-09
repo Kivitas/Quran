@@ -1,0 +1,88 @@
+# Family, inheritance and guardianship.
+version: 1
+rules:
+  - id: FAM_INHERITANCE_WAJIB
+    domain: family
+    topic: inheritance
+    ruling: WAJIB
+    when: 'entity_matches("inheritance") AND mode_in("performing", "asking")'
+    description: Distributing an estate according to the prescribed shares is obligatory.
+    priority: 300
+    scope: specific
+    evidence: [q4_11, q4_58]
+    confidence_level: MODERATE
+
+  - id: FAM_PARENTS_WAJIB
+    domain: family
+    topic: parents
+    ruling: WAJIB
+    when: 'entity_matches("parents")'
+    description: Honouring and caring for parents is obligatory.
+    priority: 260
+    evidence: [q16_90]
+    confidence_level: LIMITED
+
+  - id: FAM_ORPHAN_CARE_WAJIB
+    domain: family
+    topic: orphan
+    ruling: WAJIB
+    when: 'entity_matches("orphan")'
+    description: Caring for and protecting orphans is obligatory.
+    priority: 300
+    scope: specific
+    evidence: [q4_11, q4_58]
+    confidence_level: MODERATE
+
+  - id: FAM_ADOPTION_DISPUTED
+    domain: family
+    topic: adoption
+    ruling: DISPUTED
+    when: 'entity_matches("adoption")'
+    description: Adoption and fostering are assessed differently across schools; lineage and guardianship conditions apply.
+    priority: 220
+    evidence:
+      - type: SCHOLARLY
+        reference: Comparative fiqh summaries on adoption and guardianship
+        verified: false
+        note: Lineage, naming and guardianship rules differ from legal adoption in Western law.
+    confidence_level: LIMITED
+
+  - id: FAM_CHILDREN_MANDUB
+    domain: family
+    topic: children
+    ruling: MANDUB
+    when: 'topic_is("children")'
+    description: Kindness and good upbringing of children are recommended.
+    priority: 150
+    evidence: [q16_90, h_muslim_brother]
+    confidence_level: LIMITED
+
+  - id: FAM_DOMESTIC_ABUSE_HARAM
+    domain: family
+    topic: abuse
+    ruling: HARAM
+    when: 'domestic_abuse()'
+    description: Hitting or abusing a spouse is prohibited; harm and injustice are not permitted.
+    priority: 560
+    scope: override
+    evidence: [q4_58, h_no_harm]
+    confidence_level: MODERATE
+
+  - id: FAM_GENERAL_HALAL
+    domain: family
+    topic: family_life
+    ruling: HALAL
+    when: 'domain_is("family") AND not_prohibited_entity()'
+    description: Ordinary family life is permitted.
+    priority: 100
+    evidence: [q2_168]
+
+  - id: FAM_WIDOW_CARE_MANDUB
+    domain: family
+    topic: widow
+    ruling: MANDUB
+    when: 'entity_matches("widow")'
+    description: Caring for widows is encouraged and rewarded.
+    priority: 260
+    evidence: [q4_11, q16_90]
+    confidence_level: LIMITED

@@ -1,0 +1,73 @@
+# Sports and exercise.
+version: 1
+rules:
+  - id: SPORTS_EXERCISE_HALAL
+    domain: sports
+    topic: exercise
+    ruling: HALAL
+    when: 'entity_matches("exercise")'
+    description: Exercise and physical training are permitted.
+    priority: 200
+    evidence: [q2_195]
+    confidence_level: MODERATE
+
+  - id: SPORTS_COMPETITION_HALAL
+    domain: sports
+    topic: competition
+    ruling: HALAL
+    when: 'entity_matches("football") AND NOT gambling_involvement()'
+    description: Competitive sport is permitted when it involves no gambling or harm.
+    priority: 180
+    evidence: [q2_168]
+    confidence_level: LIMITED
+
+  - id: SPORTS_BETTING_HARAM
+    domain: sports
+    topic: betting
+    ruling: HARAM
+    when: 'entity_matches("sports_betting")'
+    description: Betting on sports is gambling.
+    priority: 450
+    scope: specific
+    evidence: [q5_90, q2_219]
+    confidence_level: MODERATE
+
+  - id: SPORTS_SPECTATING_HALAL
+    domain: sports
+    topic: spectating
+    ruling: HALAL
+    when: 'mode_is("observing")'
+    description: Watching sport is permitted when it involves no prohibited element.
+    priority: 140
+    evidence: [q2_168]
+    confidence_level: LIMITED
+
+  - id: SPORTS_GENERAL_HALAL
+    domain: sports
+    topic: general
+    ruling: HALAL
+    when: 'domain_is("sports") AND not_prohibited_entity()'
+    description: Ordinary sports matters are permitted unless a specific prohibition applies.
+    priority: 100
+    evidence: [q2_168]
+    confidence_level: LIMITED
+
+  - id: SPORTS_BAT_TOOL_HALAL
+    domain: sports
+    topic: equipment
+    ruling: HALAL
+    when: 'entity_matches("bat_tool")'
+    description: Using a bat for sport is permitted.
+    priority: 180
+    evidence: [q2_168]
+    confidence_level: LIMITED
+
+  - id: SPORTS_CRICKET_HALAL
+    domain: sports
+    topic: competition
+    ruling: HALAL
+    when: 'entity_matches("cricket_sport")'
+    description: Playing or watching cricket is permitted when it involves no prohibited element.
+    priority: 180
+    evidence: [q2_168]
+    confidence_level: LIMITED

@@ -1,0 +1,566 @@
+# QURAN / PORK concept ontology.
+#
+# Attributes are used by rule predicates; edges are used by graph traversal.
+# This file is data, not a source of religious authority: each rule carries its
+# own evidence in data/rules/*.yaml.
+version: 1
+
+entities:
+  # --- Food and ingredients -------------------------------------------
+  - {id: meat, label: Meat, type: food, aliases: [flesh], domains: [food], attributes: {food: true}}
+  - {id: poultry, label: Poultry, type: food, aliases: [chicken meat], domains: [food]}
+  - {id: chicken, label: Chicken, type: food, aliases: [chicken], domains: [food], attributes: {food: true, meat: true}}
+  - {id: beef, label: Beef, type: food, aliases: [cow meat, cattle meat], domains: [food], attributes: {food: true, meat: true}}
+  - {id: lamb, label: Lamb, type: food, aliases: [mutton, sheep meat], domains: [food], attributes: {food: true, meat: true}}
+  - {id: pig, label: Pig, type: animal, aliases: [swine, hog, boar], domains: [food], attributes: {animal: true, prohibited_substance: true}}
+  - {id: pork, label: Pork, type: food, aliases: [pork, pig meat, swine flesh, bacon, ham, gammon], domains: [food], attributes: {food: true, meat: true, prohibited_substance: true, pork_derived: true, najis: true, animal_origin: pig}}
+  - {id: lard, label: Lard, type: food, aliases: [pig fat, pork fat], domains: [food], attributes: {food: true, prohibited_substance: true, pork_derived: true, animal_origin: pig}}
+  - {id: seafood, label: Seafood, type: food, aliases: [sea food], domains: [food]}
+  - {id: fish, label: Fish, type: food, aliases: [salmon, tuna, cod, mackerel, sardine], domains: [food], attributes: {food: true, seafood: true}}
+  - {id: shrimp, label: Shrimp and prawns, type: food, aliases: [shrimp, prawn, prawns], domains: [food], attributes: {food: true, seafood: true}}
+  - {id: shellfish, label: Shellfish, type: food, aliases: [crab, lobster, oyster, mussel, clam], domains: [food], attributes: {food: true, seafood: true}}
+  - {id: gelatin, label: Gelatin, type: ingredient, aliases: [gelatin, gelatine], domains: [food], attributes: {food: true, animal_derived: true, animal_origin: unknown}}
+  - {id: porcine_gelatin, label: Porcine gelatin, type: ingredient, aliases: [pork gelatin, pig gelatin], domains: [food], attributes: {animal_derived: true, animal_origin: pig, prohibited_substance: true, pork_derived: true}}
+  - {id: bovine_gelatin, label: Bovine gelatin, type: ingredient, aliases: [beef gelatin, cow gelatin], domains: [food], attributes: {animal_derived: true, animal_origin: cattle}}
+  - {id: fish_gelatin, label: Fish gelatin, type: ingredient, aliases: [fish gelatin], domains: [food], attributes: {animal_derived: true, animal_origin: fish}}
+  - {id: halal_gelatin, label: Halal-certified gelatin, type: ingredient, aliases: [halal gelatin], domains: [food], attributes: {halal_certified: true, animal_derived: true}}
+  - {id: collagen, label: Collagen, type: ingredient, aliases: [collagen], domains: [food], attributes: {animal_derived: true, animal_origin: unknown}}
+  - {id: animal_byproduct, label: Animal by-product, type: ingredient, aliases: [animal by-product, animal byproduct, animal derivative], domains: [food]}
+  - {id: rennet, label: Rennet, type: ingredient, aliases: [rennet, rennin], domains: [food], attributes: {animal_derived: true, animal_origin: unknown}}
+  - {id: animal_rennet, label: Animal rennet, type: ingredient, aliases: [animal rennet, calf rennet], domains: [food], attributes: {animal_derived: true, animal_origin: calf}}
+  - {id: microbial_rennet, label: Microbial rennet, type: ingredient, aliases: [microbial rennet, vegetarian rennet], domains: [food], attributes: {animal_derived: false}}
+  - {id: carmine, label: Carmine, type: ingredient, aliases: [carmine, cochineal, e120], domains: [food], attributes: {animal_derived: true, animal_origin: insect}}
+  - {id: additive, label: Food additive, type: ingredient, aliases: [additive, food additive], domains: [food]}
+  - {id: e_number, label: E-number additive, type: ingredient, aliases: [e-number, e number, e100, e471, e120, e441], domains: [food], attributes: {ingredient_unknown: true}}
+  - {id: emulsifier, label: Emulsifier, type: ingredient, aliases: [emulsifier, mono- and diglycerides, monoglycerides, diglycerides, e471], domains: [food], attributes: {animal_origin: unknown}}
+  - {id: alcohol, label: Alcohol, type: substance, aliases: [alcohol, ethyl alcohol, drinking alcohol], domains: [food, hygiene], attributes: {intoxicant: true, intoxicating_beverage: false, chemical_solvent: true}}
+  - {id: ethanol, label: Ethanol, type: substance, aliases: [ethanol, ethyl alcohol, etoh], domains: [food, hygiene], attributes: {intoxicant: true, intoxicating_beverage: false, chemical_solvent: true}}
+  - {id: khamr, label: Khamr (intoxicating beverage), type: substance, aliases: [khamr, khamr beverage, intoxicating drink], domains: [food], attributes: {intoxicant: true, intoxicating_beverage: true, prohibited_substance: true, najis: true}}
+  - {id: wine, label: Wine, type: substance, aliases: [wine, red wine, white wine], domains: [food], attributes: {intoxicant: true, intoxicating_beverage: true, prohibited_substance: true}}
+  - {id: beer, label: Beer, type: substance, aliases: [beer, lager, ale], domains: [food], attributes: {intoxicant: true, intoxicating_beverage: true, prohibited_substance: true}}
+  - {id: spirits, label: Spirits, type: substance, aliases: [spirits, vodka, whisky, whiskey, rum, gin, brandy], domains: [food], attributes: {intoxicant: true, intoxicating_beverage: true, prohibited_substance: true}}
+  - {id: vanilla_extract, label: Vanilla extract, type: food, aliases: [vanilla extract, vanilla essence], domains: [food], attributes: {food: true}}
+  - {id: vinegar, label: Vinegar, type: food, aliases: [vinegar, balsamic vinegar, apple cider vinegar], domains: [food], attributes: {food: true}}
+  - {id: fermented_food, label: Fermented food, type: food, aliases: [fermented food, fermentation, kombucha, kimchi, sauerkraut], domains: [food], attributes: {food: true}}
+  - {id: halal_certification, label: Halal certification, type: standard, aliases: [halal certificate, halal certified, halal certification, halal logo], domains: [food], attributes: {halal_certified: true}}
+  - {id: slaughter, label: Slaughter, type: activity, aliases: [slaughter, slaughtering, zabiha, zabihah, dhabihah], domains: [food]}
+  - {id: stunning, label: Stunning, type: activity, aliases: [stunning, stunned, captive bolt], domains: [food]}
+  - {id: mechanical_slaughter, label: Mechanical slaughter, type: activity, aliases: [mechanical slaughter, machine slaughter], domains: [food]}
+  - {id: cross_contamination, label: Cross-contamination, type: process, aliases: [cross-contamination, cross contamination, shared fryer, shared kitchen], domains: [food]}
+  - {id: food_supplement, label: Food supplement, type: food, aliases: [supplement, vitamin, protein powder, softgel], domains: [food, medicine]}
+  - {id: gelatin_capsule, label: Gelatin capsule, type: product, aliases: [gelatin capsule, gel capsule, softgel capsule], domains: [medicine, food], attributes: {animal_derived: true, animal_origin: unknown}}
+  - {id: animal, label: Animal, type: category, aliases: [animal, animals], domains: [food, environment], attributes: {animal: true}}
+  - {id: bone_char, label: Bone char, type: ingredient, aliases: [bone char, bone charcoal], domains: [food], attributes: {animal_derived: true, animal_origin: cattle}}
+  - {id: isinglass, label: Isinglass, type: ingredient, aliases: [isinglass], domains: [food], attributes: {animal_derived: true, animal_origin: fish}}
+  - {id: whey, label: Whey, type: ingredient, aliases: [whey, whey powder], domains: [food], attributes: {animal_derived: true, animal_origin: cattle}}
+  - {id: cheese, label: Cheese, type: food, aliases: [cheese, cheddar, parmesan, mozzarella], domains: [food], attributes: {food: true}}
+
+  # --- Generic concepts -----------------------------------------------
+  - {id: entertainment, label: Entertainment, type: category, aliases: [entertainment, leisure], domains: [entertainment]}
+  - {id: clothing, label: Clothing, type: category, aliases: [clothing, clothes, dress], domains: [clothing]}
+  - {id: body_modification, label: Body modification, type: category, aliases: [body modification, body art], domains: [clothing]}
+  - {id: education, label: Education, type: category, aliases: [education, schooling, learning], domains: [education]}
+  - {id: health, label: Health, type: concept, aliases: [health, wellbeing, well-being], domains: [medicine]}
+  - {id: privacy, label: Privacy, type: concept, aliases: [privacy, personal privacy], domains: [ethics, technology]}
+  - {id: hygiene, label: Hygiene, type: category, aliases: [hygiene, sanitation, cleanliness], domains: [hygiene]}
+  - {id: storytelling, label: Storytelling, type: activity, aliases: [storytelling, narrative, story writing], domains: [entertainment]}
+  - {id: ihram, label: Ihram, type: concept, aliases: [ihram], domains: [worship]}
+  - {id: anaesthesia, label: Anaesthesia, type: medical, aliases: [anaesthesia, anesthesia, sedation], domains: [medicine]}
+  - {id: necessity, label: Necessity, type: concept, aliases: [necessity, darurah, emergency necessity], domains: [ethics, medicine]}
+  - {id: travel, label: Travel, type: category, aliases: [travel, travelling, traveling, journey], domains: [travel]}
+
+  # --- Finance ----------------------------------------------------------
+  - {id: riba, label: Riba (interest/usury), type: concept, aliases: [riba, interest, usury, compound interest], domains: [finance], attributes: {riba_based: true, prohibited_substance: true}}
+  - {id: bank, label: Bank, type: institution, aliases: [bank, banking], domains: [finance]}
+  - {id: conventional_bank, label: Conventional bank, type: institution, aliases: [conventional bank, commercial bank, high street bank, traditional bank], domains: [finance], attributes: {riba_based: true}}
+  - {id: islamic_bank, label: Islamic bank, type: institution, aliases: [islamic bank, sharia bank, shariah bank], domains: [finance], attributes: {riba_based: false}}
+  - {id: savings_account, label: Savings account, type: finance, aliases: [savings account, savings, fixed deposit], domains: [finance]}
+  - {id: loan, label: Loan, type: finance, aliases: [loan, borrowing, personal loan, student loan], domains: [finance], attributes: {riba_based: true}}
+  - {id: mortgage, label: Mortgage, type: finance, aliases: [mortgage, home loan, house loan], domains: [finance], attributes: {riba_based: true}}
+  - {id: credit_card, label: Credit card, type: finance, aliases: [credit card], domains: [finance], attributes: {riba_based: true}}
+  - {id: bnpl, label: Buy-now-pay-later, type: finance, aliases: [bnpl, buy now pay later, klarna, afterpay], domains: [finance], attributes: {riba_based: true}}
+  - {id: overdraft, label: Overdraft, type: finance, aliases: [overdraft], domains: [finance], attributes: {riba_based: true}}
+  - {id: late_fee, label: Late payment fee, type: finance, aliases: [late fee, late payment fee, penalty interest], domains: [finance], attributes: {riba_based: true}}
+  - {id: insurance, label: Conventional insurance, type: finance, aliases: [insurance, insure, premium, life insurance, car insurance], domains: [finance], attributes: {gharar: true, riba_adjacent: true}}
+  - {id: takaful, label: Takaful, type: finance, aliases: [takaful, islamic insurance, cooperative insurance], domains: [finance], attributes: {riba_based: false}}
+  - {id: stock, label: Shares, type: finance, aliases: [stock, stocks, shares, equity], domains: [finance]}
+  - {id: bond, label: Bond, type: finance, aliases: [bond, bonds, government bond, corporate bond], domains: [finance], attributes: {riba_based: true}}
+  - {id: etf, label: ETF, type: finance, aliases: [etf, index fund, mutual fund], domains: [finance]}
+  - {id: dividend, label: Dividend, type: finance, aliases: [dividend, dividends], domains: [finance]}
+  - {id: crypto, label: Cryptocurrency, type: finance, aliases: [crypto, cryptocurrency, bitcoin, ethereum, altcoin], domains: [finance], attributes: {speculative: true}}
+  - {id: defi, label: DeFi, type: finance, aliases: [defi, decentralized finance, yield farming, liquidity pool], domains: [finance], attributes: {speculative: true, riba_adjacent: true}}
+  - {id: staking, label: Crypto staking, type: finance, aliases: [staking, staking rewards], domains: [finance], attributes: {speculative: true}}
+  - {id: futures, label: Futures, type: finance, aliases: [futures, futures contract], domains: [finance], attributes: {speculative: true, gharar: true}}
+  - {id: options, label: Options, type: finance, aliases: [options, options trading, call option, put option], domains: [finance], attributes: {speculative: true, gharar: true}}
+  - {id: forex, label: Forex, type: finance, aliases: [forex, foreign exchange trading, fx trading], domains: [finance], attributes: {speculative: true}}
+  - {id: short_selling, label: Short selling, type: finance, aliases: [short selling, shorting], domains: [finance], attributes: {speculative: true, gharar: true}}
+  - {id: day_trading, label: Day trading, type: finance, aliases: [day trading, scalping], domains: [finance], attributes: {speculative: true}}
+  - {id: speculation, label: Speculation, type: concept, aliases: [speculation, speculative trading], domains: [finance], attributes: {speculative: true, gharar: true}}
+  - {id: gambling, label: Gambling, type: activity, aliases: [gambling, gamble, betting, wager, betting money], domains: [finance], attributes: {gambling: true, prohibited_substance: true}}
+  - {id: casino, label: Casino, type: institution, aliases: [casino, roulette, poker, blackjack, slot machine], domains: [finance], attributes: {gambling: true}}
+  - {id: lottery, label: Lottery, type: activity, aliases: [lottery, raffle, jackpot], domains: [finance], attributes: {gambling: true}}
+  - {id: sports_betting, label: Sports betting, type: activity, aliases: [sports betting, bet on football, bookmaker, odds], domains: [finance], attributes: {gambling: true}}
+  - {id: salary, label: Salary, type: concept, aliases: [salary, wage, wages, payroll, income], domains: [finance, employment]}
+  - {id: tax, label: Tax, type: concept, aliases: [tax, taxes, vat, income tax], domains: [finance]}
+  - {id: zakat, label: Zakat, type: worship, aliases: [zakat, zakah, zakaat], domains: [worship, finance]}
+  - {id: debt, label: Debt, type: finance, aliases: [debt, owed money, borrower], domains: [finance]}
+  - {id: bankruptcy, label: Bankruptcy, type: finance, aliases: [bankruptcy, insolvency, default], domains: [finance]}
+  - {id: partnership, label: Business partnership, type: finance, aliases: [partnership, joint venture, profit sharing, musharakah, mudarabah], domains: [business, finance]}
+  - {id: business_income, label: Business income, type: concept, aliases: [business income, revenue, profit, earnings], domains: [business, finance]}
+  - {id: haram_income, label: Prohibited income, type: concept, aliases: [haram income, unlawful income, ill-gotten wealth], domains: [finance]}
+
+  # --- Programming and technology --------------------------------------
+  - {id: software, label: Software, type: product, aliases: [software, program, application, app, codebase], domains: [programming, technology]}
+  - {id: application, label: Application, type: product, aliases: [application, app, mobile app, web app, desktop app], domains: [programming]}
+  - {id: website, label: Website, type: product, aliases: [website, web app, web application, site], domains: [programming]}
+  - {id: api, label: API, type: technology, aliases: [api, rest api, webhook], domains: [programming]}
+  - {id: database, label: Database, type: technology, aliases: [database, sql database, db], domains: [programming]}
+  - {id: source_code, label: Source code, type: product, aliases: [source code, code, script, program code], domains: [programming]}
+  - {id: open_source, label: Open-source software, type: product, aliases: [open source, open-source, oss], domains: [programming]}
+  - {id: commercial_software, label: Commercial software, type: product, aliases: [commercial software, proprietary software, saas], domains: [programming, business]}
+  - {id: software_license, label: Software licence, type: legal, aliases: [software license, licence, license, gpl, mit license], domains: [programming, law]}
+  - {id: copyright, label: Copyright, type: legal, aliases: [copyright, intellectual property, ip], domains: [programming, law]}
+  - {id: piracy, label: Software piracy, type: activity, aliases: [software piracy, pirated software, cracked software, warez], domains: [programming], attributes: {theft: true}}
+  - {id: reverse_engineering, label: Reverse engineering, type: activity, aliases: [reverse engineering, decompiling, disassembling], domains: [programming]}
+  - {id: payment_gateway, label: Payment gateway, type: technology, aliases: [payment gateway, stripe, paypal integration, checkout], domains: [programming, finance]}
+  - {id: ecommerce_platform, label: E-commerce platform, type: product, aliases: [ecommerce platform, e-commerce site, online shop, marketplace], domains: [programming, business]}
+  - {id: tracking, label: User tracking, type: technology, aliases: [tracking, tracker, cookies, fingerprinting, analytics], domains: [programming, technology], attributes: {personal_data: true}}
+  - {id: bot, label: Bot, type: technology, aliases: [bot, chatbot, automation script, crawler], domains: [programming, technology]}
+  - {id: web_scraping, label: Web scraping, type: activity, aliases: [web scraping, scraping, scraper, crawl website], domains: [programming]}
+  - {id: automation, label: Automation, type: technology, aliases: [automation, automate, automated workflow, rpa], domains: [programming, technology]}
+  - {id: gambling_app, label: Gambling application, type: product, aliases: [gambling app, gambling application, betting app, casino app, sportsbook, betting platform], domains: [programming, finance], attributes: {gambling: true, facilitates: gambling}}
+  - {id: fraud_app, label: Fraudulent application, type: product, aliases: [fraud app, scam app, fake login page, carding tool], domains: [programming, cybersecurity], attributes: {fraud: true}}
+  - {id: security_scanner, label: Security scanner, type: product, aliases: [security scanner, vulnerability scanner, port scanner], domains: [programming, cybersecurity]}
+  - {id: penetration_test, label: Penetration test, type: activity, aliases: [penetration test, pentest, pentesting, ethical hacking, red team, bug bounty], domains: [cybersecurity]}
+  - {id: malware, label: Malware, type: product, aliases: [malware, virus, trojan, spyware, keylogger, ransomware], domains: [cybersecurity], attributes: {harmful: true}}
+  - {id: phishing_kit, label: Phishing kit, type: product, aliases: [phishing kit, phishing page, credential harvester], domains: [cybersecurity], attributes: {fraud: true, harmful: true}}
+  - {id: ai, label: Artificial intelligence, type: technology, aliases: [ai, artificial intelligence, machine learning, llm, large language model], domains: [technology]}
+  - {id: generative_ai, label: Generative AI, type: technology, aliases: [generative ai, chatgpt, image generator, text generator], domains: [technology]}
+  - {id: ai_generated_content, label: AI-generated content, type: product, aliases: [ai generated content, ai art, generated image, ai music, voice clone, deepfake], domains: [technology, entertainment]}
+  - {id: deepfake, label: Deepfake, type: product, aliases: [deepfake, face swap, synthetic video], domains: [technology], attributes: {deception: true}}
+  - {id: automated_trading, label: Automated trading, type: technology, aliases: [trading bot, algorithmic trading, automated trading, crypto bot], domains: [finance, technology], attributes: {speculative: true}}
+  - {id: smart_contract, label: Smart contract, type: technology, aliases: [smart contract, solidity contract], domains: [programming, finance]}
+  - {id: cloud_service, label: Cloud service, type: technology, aliases: [cloud, cloud service, aws, hosting, server], domains: [technology, programming]}
+  - {id: cryptocurrency_wallet, label: Crypto wallet, type: product, aliases: [crypto wallet, bitcoin wallet, metamask], domains: [programming, finance]}
+
+  # --- Cybersecurity ----------------------------------------------------
+  - {id: vulnerability_research, label: Vulnerability research, type: activity, aliases: [vulnerability research, security research, zero-day research, cve], domains: [cybersecurity]}
+  - {id: malware_analysis, label: Malware analysis, type: activity, aliases: [malware analysis, reverse engineering malware, threat analysis], domains: [cybersecurity]}
+  - {id: unauthorized_access, label: Unauthorised access, type: activity, aliases: [unauthorised access, unauthorized access, hack into, break into, without permission], domains: [cybersecurity], attributes: {harmful: true, theft: true}}
+  - {id: data_theft, label: Data theft, type: activity, aliases: [data theft, steal data, exfiltrate data, database dump, leaked data], domains: [cybersecurity], attributes: {theft: true, harmful: true}}
+  - {id: surveillance, label: Surveillance, type: activity, aliases: [surveillance, spy on, spyware, stalkerware, monitor someone, track someone], domains: [cybersecurity, technology], attributes: {personal_data: true}}
+  - {id: security_audit, label: Security audit, type: activity, aliases: [security audit, security assessment, compliance audit], domains: [cybersecurity]}
+  - {id: responsible_disclosure, label: Responsible disclosure, type: activity, aliases: [responsible disclosure, coordinated disclosure, report a vulnerability], domains: [cybersecurity]}
+  - {id: encryption, label: Encryption, type: technology, aliases: [encryption, encrypt, end-to-end encryption, cryptography], domains: [cybersecurity]}
+  - {id: password_manager, label: Password manager, type: product, aliases: [password manager, password vault], domains: [cybersecurity]}
+  - {id: ddos, label: DDoS attack, type: activity, aliases: [ddos, denial of service, botnet attack], domains: [cybersecurity], attributes: {harmful: true}}
+  - {id: social_engineering, label: Social engineering, type: activity, aliases: [social engineering, pretexting, impersonation], domains: [cybersecurity]}
+
+  # --- Entertainment ----------------------------------------------------
+  - {id: music, label: Music, type: media, aliases: [music, songs, singing, playlist, spotify], domains: [entertainment]}
+  - {id: musical_instrument, label: Musical instrument, type: object, aliases: [instrument, guitar, piano, violin, drums, oud], domains: [entertainment]}
+  - {id: film, label: Film and television, type: media, aliases: [movie, film, tv series, series, netflix, cinema, documentary], domains: [entertainment]}
+  - {id: anime, label: Anime and manga, type: media, aliases: [anime, manga, japanese animation], domains: [entertainment]}
+  - {id: video_game, label: Video game, type: media, aliases: [video game, videogame, gaming, playstation, xbox, steam, esports], domains: [entertainment]}
+  - {id: fiction, label: Fiction, type: media, aliases: [fiction, novel, short story, story, stories, screenplay, fictional story, character], domains: [entertainment]}
+  - {id: photography, label: Photography, type: activity, aliases: [photography, photograph, taking photos], domains: [entertainment]}
+  - {id: drawing, label: Drawing and painting, type: activity, aliases: [drawing, painting, illustration, digital art], domains: [entertainment]}
+  - {id: animation, label: Animation, type: activity, aliases: [animation, animating, cartoon], domains: [entertainment]}
+  - {id: dance, label: Dance, type: activity, aliases: [dance, dancing, ballet], domains: [entertainment]}
+  - {id: comedy, label: Comedy, type: media, aliases: [comedy, stand-up, joke, satire, parody], domains: [entertainment]}
+  - {id: meme, label: Meme, type: media, aliases: [meme, memes], domains: [entertainment, social_media]}
+  - {id: podcast, label: Podcast, type: media, aliases: [podcast, podcasting], domains: [entertainment, social_media]}
+  - {id: streaming, label: Streaming, type: activity, aliases: [streaming, livestream, twitch stream, youtube video], domains: [entertainment, social_media]}
+  - {id: content_creation, label: Content creation, type: activity, aliases: [content creation, content creator, influencer, youtuber], domains: [social_media, entertainment]}
+  - {id: advertisement, label: Advertising, type: activity, aliases: [advertising, advertisement, ads, sponsored post, brand deal], domains: [business, social_media]}
+
+  # --- Relationships ----------------------------------------------------
+  - {id: marriage, label: Marriage, type: relationship, aliases: [marriage, marry, married, nikah, nikkah, wedding, walima, mahr], domains: [relationships, family]}
+  - {id: divorce, label: Divorce, type: relationship, aliases: [divorce, talaq, khula, separation], domains: [relationships, family]}
+  - {id: engagement, label: Engagement, type: relationship, aliases: [engagement, engaged, proposal], domains: [relationships]}
+  - {id: dating, label: Dating, type: relationship, aliases: [dating, date, boyfriend, girlfriend, romantic relationship], domains: [relationships]}
+  - {id: friendship, label: Friendship, type: relationship, aliases: [friendship, friend, best friend], domains: [relationships]}
+  - {id: gender_interaction, label: Gender interaction, type: relationship, aliases: [gender interaction, free mixing, khalwa, opposite sex], domains: [relationships]}
+  - {id: backbiting, label: Backbiting, type: activity, aliases: [backbiting, backbite, backbites, gheebah, speaking behind someone's back], domains: [relationships, ethics], attributes: {harmful: true}}
+  - {id: gossip, label: Gossip, type: activity, aliases: [gossip, rumour, rumor, spreading news], domains: [relationships, communication]}
+  - {id: slander, label: Slander, type: activity, aliases: [slander, defamation, buhtan], domains: [relationships, ethics], attributes: {harmful: true}}
+  - {id: lying, label: Lying, type: activity, aliases: [lying, lie, untruth, deception in speech], domains: [relationships, ethics], attributes: {deception: true}}
+  - {id: promise, label: Promise, type: concept, aliases: [promise, covenant, vow], domains: [relationships, ethics]}
+  - {id: trust, label: Trust, type: concept, aliases: [trust, amanah, entrusted], domains: [relationships, ethics]}
+  - {id: neighbour, label: Neighbour, type: relationship, aliases: [neighbour, neighbor, neighbours], domains: [relationships, daily_life]}
+  - {id: guest, label: Guest, type: relationship, aliases: [guest, hospitality, hosting], domains: [relationships]}
+  - {id: family_ties, label: Family ties, type: relationship, aliases: [family ties, kinship, relatives, silat al-rahim], domains: [family, relationships]}
+  - {id: parents, label: Parents, type: relationship, aliases: [parents, mother, father, elderly parents], domains: [family]}
+  - {id: widow, label: Widow, type: person, aliases: [widow, widows, widowhood], domains: [family]}
+  - {id: night_prayer, label: Night prayer, type: worship, aliases: [night prayer, tahajjud, qiyam], domains: [worship]}
+  - {id: orphan, label: Orphan, type: person, aliases: [orphan, orphans, yatim], domains: [family], attributes: {vulnerable: true}}
+  - {id: polygamy, label: Polygamy, type: relationship, aliases: [polygamy, second wife, co-wife], domains: [relationships, family]}
+  - {id: adoption, label: Adoption and fostering, type: relationship, aliases: [adoption, legal adoption, adopting a child, adopt a child], domains: [family]}
+  - {id: inheritance, label: Inheritance, type: finance, aliases: [inheritance, estate distribution, mirath, faraid], domains: [family, finance]}
+
+  # --- Clothing ---------------------------------------------------------
+  - {id: hijab, label: Hijab and modesty, type: clothing, aliases: [hijab, niqab, abaya, modest dress, modesty], domains: [clothing]}
+  - {id: silk, label: Silk, type: material, aliases: [silk, silk tie, silk shirt], domains: [clothing]}
+  - {id: gold, label: Gold, type: material, aliases: [gold, gold ring, gold jewellery, gold jewelry], domains: [clothing, finance]}
+  - {id: jewellery, label: Jewellery, type: clothing, aliases: [jewellery, jewelry, necklace, bracelet, ring], domains: [clothing]}
+  - {id: tattoo, label: Tattoo, type: body_modification, aliases: [tattoo, tattoos, tattooing], domains: [clothing]}
+  - {id: piercing, label: Piercing, type: body_modification, aliases: [piercing, ear piercing, nose piercing], domains: [clothing]}
+  - {id: cosmetics, label: Cosmetics, type: product, aliases: [makeup, cosmetics, lipstick, foundation], domains: [clothing, hygiene]}
+  - {id: perfume, label: Perfume, type: product, aliases: [perfume, fragrance, cologne, attar, eau de parfum], domains: [clothing, hygiene]}
+  - {id: leather, label: Leather, type: material, aliases: [leather, pig leather, cowhide], domains: [clothing]}
+  - {id: fur, label: Fur, type: material, aliases: [fur, animal fur], domains: [clothing]}
+
+  # --- Worship ----------------------------------------------------------
+  - {id: salah, label: Prayer, type: worship, aliases: [salah, salat, prayer, praying, pray, prays, namaz, jumuah, taraweeh], domains: [worship]}
+  - {id: fasting, label: Fasting, type: worship, aliases: [fasting, fast, sawm, ramadan fast], domains: [worship]}
+  - {id: hajj, label: Hajj, type: worship, aliases: [hajj, pilgrimage, ihram], domains: [worship]}
+  - {id: umrah, label: Umrah, type: worship, aliases: [umrah, minor pilgrimage], domains: [worship]}
+  - {id: wudu, label: Wudu, type: worship, aliases: [wudu, wudhu, ablution], domains: [worship, hygiene]}
+  - {id: ghusl, label: Ghusl, type: worship, aliases: [ghusl, ritual bath], domains: [worship, hygiene]}
+  - {id: taharah, label: Ritual purity, type: concept, aliases: [taharah, purity, ritual purity], domains: [worship, hygiene]}
+  - {id: quran_recitation, label: Quran recitation, type: worship, aliases: [quran recitation, reciting quran, tajweed], domains: [worship]}
+  - {id: dua, label: Supplication, type: worship, aliases: [dua, supplication, dhikr, zikr], domains: [worship]}
+  - {id: mosque, label: Mosque, type: place, aliases: [mosque, masjid], domains: [worship]}
+  - {id: eid, label: Eid, type: worship, aliases: [eid, eid al-fitr, eid al-adha], domains: [worship]}
+  - {id: ramadan, label: Ramadan, type: worship, aliases: [ramadan, ramadhan], domains: [worship]}
+
+  # --- Hygiene ----------------------------------------------------------
+  - {id: hand_sanitiser, label: Hand sanitiser, type: product, aliases: [hand sanitizer, hand sanitiser, sanitizer, sanitiser, alcohol gel], domains: [hygiene], attributes: {external_use: true}}
+  - {id: cleaning_product, label: Cleaning product, type: product, aliases: [cleaning product, disinfectant, surface cleaner, detergent], domains: [hygiene], attributes: {external_use: true}}
+  - {id: soap, label: Soap, type: product, aliases: [soap, bar soap, liquid soap], domains: [hygiene]}
+  - {id: toothpaste, label: Toothpaste, type: product, aliases: [toothpaste, mouthwash], domains: [hygiene]}
+  - {id: cosmetics_general, label: Personal care product, type: product, aliases: [skincare, lotion, moisturiser, sunscreen, deodorant], domains: [hygiene]}
+  - {id: wet_wipes, label: Wet wipes, type: product, aliases: [wet wipes, baby wipes], domains: [hygiene]}
+
+  # --- Medicine ---------------------------------------------------------
+  - {id: medication, label: Medication, type: product, aliases: [medicine, medication, prescription, pharmacy, pill, tablet, capsule], domains: [medicine]}
+  - {id: vaccine, label: Vaccine, type: product, aliases: [vaccine, vaccination, immunisation, immunization, booster], domains: [medicine]}
+  - {id: surgery, label: Surgery, type: medical, aliases: [surgery, operation, surgical procedure], domains: [medicine]}
+  - {id: blood_transfusion, label: Blood transfusion, type: medical, aliases: [blood transfusion, blood donation], domains: [medicine]}
+  - {id: organ_donation, label: Organ donation, type: medical, aliases: [organ donation, organ transplant, kidney transplant, bone marrow], domains: [medicine]}
+  - {id: clinical_trial, label: Clinical trial, type: medical, aliases: [clinical trial, drug trial, placebo trial], domains: [medicine]}
+  - {id: animal_derived_medicine, label: Animal-derived medicine, type: product, aliases: [animal-derived medicine, porcine capsule, gelatin capsule, heparin], domains: [medicine], attributes: {animal_derived: true, animal_origin: unknown}}
+  - {id: emergency_treatment, label: Emergency treatment, type: medical, aliases: [emergency treatment, life-threatening, emergency], domains: [medicine]}
+  - {id: mental_health, label: Mental healthcare, type: medical, aliases: [mental health, therapy, counselling, counseling, psychiatrist], domains: [medicine]}
+  - {id: cosmetic_surgery, label: Cosmetic surgery, type: medical, aliases: [cosmetic surgery, botox, filler, liposuction], domains: [medicine]}
+
+  # --- Education, business, employment --------------------------------
+  - {id: exam, label: Examination, type: activity, aliases: [exam, examination, test, quiz], domains: [education]}
+  - {id: exam_cheating, label: Exam cheating, type: activity, aliases: [cheating on exam, exam cheating, cheating in an exam, cheat sheet, cheating, cheat, cheats], domains: [education], attributes: {deception: true}}
+  - {id: plagiarism, label: Plagiarism, type: activity, aliases: [plagiarism, ghostwriting, essay mill, copy someone's work], domains: [education], attributes: {deception: true, theft: true}}
+  - {id: student_loan, label: Student loan, type: finance, aliases: [student loan, tuition loan, student debt], domains: [education, finance], attributes: {riba_based: true}}
+  - {id: academic_research, label: Academic research, type: activity, aliases: [academic research, thesis, dissertation, research project], domains: [education]}
+  - {id: teaching, label: Teaching, type: activity, aliases: [teaching, teach, lecture, tutoring, professor], domains: [education]}
+  - {id: trade, label: Trade, type: activity, aliases: [trade, trading business, buying and selling, commerce], domains: [business, finance]}
+  - {id: marketing, label: Marketing, type: activity, aliases: [marketing, advertising, branding, promotion], domains: [business]}
+  - {id: bribery, label: Bribery, type: activity, aliases: [bribery, bribe, kickback], domains: [business, ethics, politics], attributes: {harmful: true, theft: true}}
+  - {id: price_fixing, label: Price fixing, type: activity, aliases: [price fixing, price manipulation, cartel], domains: [business], attributes: {harmful: true}}
+  - {id: counterfeit_goods, label: Counterfeit goods, type: product, aliases: [counterfeit, fake goods, knock-off, replica], domains: [business], attributes: {deception: true, theft: true}}
+  - {id: dropshipping, label: Dropshipping, type: business, aliases: [dropshipping, dropship], domains: [business]}
+  - {id: job, label: Job, type: activity, aliases: [job, employment, work, career], domains: [employment]}
+  - {id: bank_job, label: Bank employment, type: activity, aliases: [bank job, banking job, work for a bank, work at a bank, work in a bank], domains: [employment, finance]}
+  - {id: workplace, label: Workplace, type: place, aliases: [workplace, office, workplace environment], domains: [employment]}
+  - {id: confidentiality, label: Confidentiality, type: concept, aliases: [confidentiality, confidential information, nda, trade secret], domains: [employment, law]}
+  - {id: non_compete, label: Non-compete clause, type: legal, aliases: [non-compete, noncompete, non compete, restrictive covenant], domains: [employment, law]}
+  - {id: internship, label: Internship, type: activity, aliases: [internship, intern], domains: [employment, education]}
+
+  # --- Transport, travel, sport, communication ------------------------
+  - {id: driving, label: Driving, type: activity, aliases: [driving, drive, car, vehicle], domains: [transportation]}
+  - {id: ride_hailing, label: Ride-hailing work, type: activity, aliases: [uber, lyft, taxi driving, ride sharing, ride-hailing, ride hailing], domains: [transportation, employment]}
+  - {id: freight, label: Freight and delivery, type: activity, aliases: [trucking, freight, delivery driving, courier], domains: [transportation]}
+  - {id: car_loan, label: Car finance, type: finance, aliases: [car loan, car finance, car lease], domains: [transportation, finance], attributes: {riba_based: true}}
+  - {id: tourism, label: Tourism, type: activity, aliases: [tourism, tourist, vacation, holiday, resort], domains: [travel]}
+  - {id: pilgrimage_travel, label: Pilgrimage travel, type: activity, aliases: [hajj travel, umrah trip, pilgrimage travel], domains: [travel, worship]}
+  - {id: exercise, label: Exercise, type: activity, aliases: [exercise, gym, workout, fitness, running, swimming], domains: [sports]}
+  - {id: football, label: Football, type: activity, aliases: [football, soccer, basketball, tennis, match], domains: [sports]}
+  - {id: conversation, label: Conversation, type: activity, aliases: [conversation, talking, speech, phone call], domains: [communication]}
+  - {id: messaging, label: Messaging, type: activity, aliases: [messaging, texting, email, whatsapp, direct message, dm], domains: [communication]}
+  - {id: insult, label: Insult, type: activity, aliases: [insult, mockery, ridicule, name-calling], domains: [communication, ethics], attributes: {harmful: true}}
+  - {id: recording, label: Recording, type: activity, aliases: [recording, voice recording, screenshot, filming someone], domains: [communication], attributes: {personal_data: true}}
+  - {id: social_media_post, label: Social media post, type: activity, aliases: [post, posting, reel, upload, tweet], domains: [social_media]}
+  - {id: sponsored_post, label: Sponsored post, type: activity, aliases: [sponsored post, brand deal, paid partnership, affiliate marketing], domains: [social_media, business]}
+  - {id: trolling, label: Online harassment, type: activity, aliases: [trolling, cyberbullying, harassment, doxxing], domains: [social_media, communication], attributes: {harmful: true, personal_data: true}}
+
+  # --- Law, politics, ethics, environment, daily life ------------------
+  - {id: court, label: Court, type: institution, aliases: [court, judge, litigation, lawsuit, trial], domains: [law]}
+  - {id: lawyer, label: Lawyer, type: profession, aliases: [lawyer, attorney, solicitor, barrister, legal counsel], domains: [law]}
+  - {id: contract, label: Contract, type: legal, aliases: [contract, agreement, clause], domains: [law, business]}
+  - {id: witness, label: Witness, type: role, aliases: [witness, testimony, testifying], domains: [law]}
+  - {id: perjury, label: Perjury, type: activity, aliases: [perjury, false testimony, lying under oath], domains: [law], attributes: {deception: true, harmful: true}}
+  - {id: voting, label: Voting, type: activity, aliases: [voting, vote, election, ballot], domains: [politics]}
+  - {id: public_office, label: Public office, type: role, aliases: [public office, minister, parliament, congress, senator], domains: [politics]}
+  - {id: activism, label: Activism, type: activity, aliases: [activism, protest, demonstration, campaigning], domains: [politics]}
+  - {id: war, label: War, type: activity, aliases: [war, armed conflict, military combat], domains: [politics]}
+  - {id: corruption, label: Corruption, type: activity, aliases: [corruption, nepotism, embezzlement, abuse of power], domains: [politics, ethics], attributes: {harmful: true, theft: true}}
+  - {id: theft, label: Theft, type: activity, aliases: [theft, stealing, steal, robbery, shoplifting], domains: [ethics], attributes: {theft: true, harmful: true}}
+  - {id: fraud, label: Fraud, type: activity, aliases: [fraud, scam, defrauding, swindle], domains: [ethics, business], attributes: {deception: true, theft: true, harmful: true}}
+  - {id: oppression, label: Oppression, type: activity, aliases: [oppression, injustice, tyranny], domains: [ethics], attributes: {harmful: true}}
+  - {id: murder, label: Murder, type: activity, aliases: [murder, killing, homicide, manslaughter], domains: [ethics, law], attributes: {harmful: true, prohibited_substance: false}}
+  - {id: suicide, label: Suicide, type: activity, aliases: [suicide, self-killing, self harm, killing oneself], domains: [ethics, medicine], attributes: {harmful: true}}
+  - {id: zina, label: Zina (unlawful sexual intercourse), type: activity, aliases: [zina, zinaa, fornication, adultery, unlawful sexual intercourse, sex outside marriage], domains: [relationships, family, ethics], attributes: {harmful: true, prohibited_substance: true}}
+  - {id: fornication, label: Fornication, type: activity, aliases: [fornication, premarital sex, extramarital sex], domains: [relationships, family], attributes: {harmful: true}}
+  - {id: charity, label: Charity, type: activity, aliases: [charity, donation, sadaqah, giving to the poor], domains: [ethics, worship]}
+  - {id: harm, label: Harm, type: concept, aliases: [harm, hurting, injury, damage, danger], domains: [ethics]}
+  - {id: justice, label: Justice, type: concept, aliases: [justice, fairness, equity], domains: [ethics, law]}
+  - {id: waste, label: Waste, type: activity, aliases: [waste, wasting, food waste, single-use plastic], domains: [environment]}
+  - {id: pollution, label: Pollution, type: activity, aliases: [pollution, polluting, emissions, contamination], domains: [environment], attributes: {harmful: true}}
+  - {id: animal_welfare, label: Animal welfare, type: concept, aliases: [animal welfare, cruelty to animals, animal abuse, wildlife], domains: [environment], attributes: {harmful: true}}
+  - {id: recycling, label: Recycling, type: activity, aliases: [recycling, recycle, composting], domains: [environment]}
+  - {id: sleep, label: Sleep, type: activity, aliases: [sleep, sleeping, nap], domains: [daily_life]}
+  - {id: shopping, label: Shopping, type: activity, aliases: [shopping, groceries, buy things], domains: [daily_life]}
+  - {id: pets, label: Pets, type: concept, aliases: [pet, pets, dog, cat], domains: [daily_life, environment]}
+  - {id: bat, label: Bat (ambiguous), type: object, aliases: [bat, bats], domains: [], attributes: {ambiguous_homonym: true}}
+  - {id: bat_animal, label: Bat (animal), type: animal, aliases: [fruit bat, fruit bats, vampire bat, flying fox, flying foxes], domains: [environment, daily_life], attributes: {animal: true}}
+  - {id: bat_tool, label: Bat (sports equipment), type: object, aliases: [baseball bat, baseball bats, cricket bat, wooden bat], domains: [sports]}
+  - {id: mouse, label: Mouse (ambiguous), type: object, aliases: [mouse, mice], domains: [], attributes: {ambiguous_homonym: true}}
+  - {id: mouse_animal, label: Mouse (animal), type: animal, aliases: [field mouse, field mice, house mouse, house mice, rodent], domains: [environment, daily_life], attributes: {animal: true}}
+  - {id: mouse_device, label: Computer mouse, type: object, aliases: [computer mouse, wireless mouse, mouse cursor, mouse pointer, mouse button], domains: [technology]}
+  - {id: cricket, label: Cricket (ambiguous), type: object, aliases: [cricket, crickets], domains: [], attributes: {ambiguous_homonym: true}}
+  - {id: cricket_insect, label: Cricket (insect), type: animal, aliases: [cricket insect, edible cricket, edible crickets, field cricket, insect, insects, bug, bugs], domains: [environment, food], attributes: {animal: true, insect: true}}
+  - {id: turkey, label: Turkey (ambiguous), type: object, aliases: [turkey, turkeys], domains: [], attributes: {ambiguous_homonym: true}}
+  - {id: turkey_bird, label: Turkey (bird), type: food, aliases: [turkey bird, roast turkey, turkey meat], domains: [food], attributes: {animal_origin: turkey}}
+  - {id: turkey_country, label: Turkey (country), type: place, aliases: [republic of turkey, istanbul, ankara], domains: [travel]}
+  - {id: jordan, label: Jordan (ambiguous), type: object, aliases: [jordan], domains: [], attributes: {ambiguous_homonym: true}}
+  - {id: jordan_country, label: Jordan (country), type: place, aliases: [jordan country, hashemite kingdom of jordan, amman], domains: [travel], attributes: {place: true}}
+  - {id: jordan_person, label: Jordan (person), type: person, aliases: [jordanian, jordanians, michael jordan, actor jordan, jordan person], domains: [relationships, daily_life], attributes: {person: true}}
+  - {id: jordan_river, label: Jordan River, type: place, aliases: [jordan river, river jordan], domains: [environment, travel], attributes: {place: true, river: true}}
+  - {id: austin, label: Austin (ambiguous), type: object, aliases: [austin], domains: [], attributes: {ambiguous_homonym: true}}
+  - {id: austin_city, label: Austin (city), type: place, aliases: [austin city, austin texas], domains: [travel], attributes: {place: true}}
+  - {id: austin_person, label: Austin (person), type: person, aliases: [austin person], domains: [relationships, daily_life], attributes: {person: true}}
+  - {id: phoenix, label: Phoenix (ambiguous), type: object, aliases: [phoenix], domains: [], attributes: {ambiguous_homonym: true}}
+  - {id: phoenix_city, label: Phoenix (city), type: place, aliases: [phoenix city, phoenix arizona], domains: [travel], attributes: {place: true}}
+  - {id: phoenix_bird, label: Phoenix (mythical bird), type: animal, aliases: [phoenix bird, mythical phoenix], domains: [environment, entertainment], attributes: {animal: true, mythical: true}}
+  - {id: date_fruit, label: Date fruit, type: food, aliases: [date fruit, dates fruit, date palm, dates], domains: [food], attributes: {food: true, plant_origin: true, animal_origin: plant}}
+  - {id: cricket_sport, label: Cricket (sport), type: activity, aliases: [cricket match, cricket game, cricket team, cricket tournament, cricket ball], domains: [sports]}
+  - {id: birthday, label: Birthday celebration, type: activity, aliases: [birthday, birthday party], domains: [daily_life]}
+  - {id: gift, label: Gift, type: concept, aliases: [gift, present, giving gifts], domains: [daily_life, relationships]}
+  - {id: celebration, label: Celebration, type: activity, aliases: [celebration, party, new year, christmas, halloween, valentine], domains: [daily_life]}
+  - {id: renting_home, label: Renting a home, type: activity, aliases: [renting, rent, tenant, landlord, lease], domains: [daily_life, finance]}
+  - {id: gardening, label: Gardening, type: activity, aliases: [gardening, planting, growing vegetables], domains: [daily_life, environment]}
+
+relations:
+  # Food
+  - {source: pork, relation: IS_A, target: meat, weight: 1.0}
+  - {source: pork, relation: DERIVED_FROM, target: pig, weight: 1.1}
+  - {source: lard, relation: DERIVED_FROM, target: pig, weight: 1.1}
+  - {source: chicken, relation: IS_A, target: poultry}
+  - {source: beef, relation: IS_A, target: meat}
+  - {source: lamb, relation: IS_A, target: meat}
+  - {source: fish, relation: IS_A, target: seafood}
+  - {source: shrimp, relation: IS_A, target: seafood}
+  - {source: shellfish, relation: IS_A, target: seafood}
+  - {source: porcine_gelatin, relation: IS_A, target: gelatin}
+  - {source: bovine_gelatin, relation: IS_A, target: gelatin}
+  - {source: fish_gelatin, relation: IS_A, target: gelatin}
+  - {source: halal_gelatin, relation: IS_A, target: gelatin}
+  - {source: gelatin, relation: DERIVED_FROM, target: animal_byproduct}
+  - {source: porcine_gelatin, relation: DERIVED_FROM, target: pig}
+  - {source: collagen, relation: RELATED_TO, target: gelatin}
+  - {source: animal_rennet, relation: IS_A, target: rennet}
+  - {source: microbial_rennet, relation: IS_A, target: rennet}
+  - {source: carmine, relation: DERIVED_FROM, target: animal_byproduct}
+  - {source: e_number, relation: IS_A, target: additive}
+  - {source: emulsifier, relation: IS_A, target: additive}
+  - {source: wine, relation: IS_A, target: khamr}
+  - {source: beer, relation: IS_A, target: khamr}
+  - {source: spirits, relation: IS_A, target: khamr}
+  - {source: khamr, relation: IS_A, target: alcohol}
+  - {source: alcohol, relation: CONTAINS, target: ethanol}
+  - {source: hand_sanitiser, relation: USED_FOR, target: taharah}
+  - {source: vanilla_extract, relation: RELATED_TO, target: alcohol}
+  - {source: cheese, relation: RELATED_TO, target: rennet}
+  - {source: vinegar, relation: RELATED_TO, target: fermented_food}
+  - {source: slaughter, relation: REQUIRES, target: halal_certification}
+  - {source: mechanical_slaughter, relation: IS_A, target: slaughter}
+  - {source: stunning, relation: RELATED_TO, target: slaughter}
+  - {source: food_supplement, relation: RELATED_TO, target: gelatin}
+  - {source: isinglass, relation: DERIVED_FROM, target: fish}
+  - {source: bone_char, relation: DERIVED_FROM, target: animal_byproduct}
+  - {source: whey, relation: DERIVED_FROM, target: animal_byproduct}
+
+  # Finance
+  - {source: conventional_bank, relation: IS_A, target: bank}
+  - {source: islamic_bank, relation: IS_A, target: bank}
+  - {source: bank, relation: FACILITATES, target: riba}
+  - {source: bank, relation: FACILITATES, target: loan}
+  - {source: savings_account, relation: CONTAINS, target: riba}
+  - {source: loan, relation: CONTAINS, target: riba}
+  - {source: mortgage, relation: CONTAINS, target: riba}
+  - {source: credit_card, relation: CONTAINS, target: riba}
+  - {source: bnpl, relation: CONTAINS, target: late_fee}
+  - {source: overdraft, relation: CONTAINS, target: riba}
+  - {source: late_fee, relation: CONTAINS, target: riba}
+  - {source: student_loan, relation: CONTAINS, target: riba}
+  - {source: car_loan, relation: CONTAINS, target: riba}
+  - {source: insurance, relation: RELATED_TO, target: riba}
+  - {source: takaful, relation: RELATED_TO, target: insurance}
+  - {source: bond, relation: CONTAINS, target: riba}
+  - {source: stock, relation: RELATED_TO, target: partnership}
+  - {source: etf, relation: CONTAINS, target: stock}
+  - {source: crypto, relation: RELATED_TO, target: speculation}
+  - {source: defi, relation: IS_A, target: crypto}
+  - {source: staking, relation: RELATED_TO, target: defi}
+  - {source: futures, relation: RELATED_TO, target: speculation}
+  - {source: options, relation: RELATED_TO, target: speculation}
+  - {source: forex, relation: RELATED_TO, target: speculation}
+  - {source: short_selling, relation: RELATED_TO, target: speculation}
+  - {source: day_trading, relation: RELATED_TO, target: speculation}
+  - {source: casino, relation: FACILITATES, target: gambling}
+  - {source: lottery, relation: IS_A, target: gambling}
+  - {source: sports_betting, relation: IS_A, target: gambling}
+  - {source: gambling, relation: CAUSES, target: harm}
+  - {source: riba, relation: CAUSES, target: oppression}
+  - {source: salary, relation: RELATED_TO, target: trade}
+  - {source: zakat, relation: RELATED_TO, target: charity}
+  - {source: business_income, relation: RELATED_TO, target: trade}
+  - {source: haram_income, relation: CONTRADICTS, target: charity}
+
+  # Programming / technology
+  - {source: application, relation: IS_A, target: software}
+  - {source: website, relation: IS_A, target: software}
+  - {source: open_source, relation: IS_A, target: software}
+  - {source: commercial_software, relation: IS_A, target: software}
+  - {source: source_code, relation: PART_OF, target: software}
+  - {source: software, relation: REQUIRES, target: software_license}
+  - {source: piracy, relation: CONTRADICTS, target: copyright}
+  - {source: reverse_engineering, relation: RELATED_TO, target: copyright}
+  - {source: ecommerce_platform, relation: USED_FOR, target: trade}
+  - {source: payment_gateway, relation: FACILITATES, target: trade}
+  - {source: tracking, relation: RELATED_TO, target: surveillance}
+  - {source: bot, relation: USED_FOR, target: automation}
+  - {source: web_scraping, relation: RELATED_TO, target: automation}
+  - {source: gambling_app, relation: FACILITATES, target: gambling}
+  - {source: fraud_app, relation: FACILITATES, target: fraud}
+  - {source: security_scanner, relation: USED_FOR, target: security_audit}
+  - {source: security_scanner, relation: RELATED_TO, target: penetration_test}
+  - {source: penetration_test, relation: REQUIRES, target: security_audit}
+  - {source: malware, relation: CAUSES, target: harm}
+  - {source: phishing_kit, relation: FACILITATES, target: fraud}
+  - {source: deepfake, relation: FACILITATES, target: lying}
+  - {source: ai_generated_content, relation: RELATED_TO, target: copyright}
+  - {source: automated_trading, relation: RELATED_TO, target: speculation}
+  - {source: smart_contract, relation: IS_A, target: software}
+  - {source: cryptocurrency_wallet, relation: USED_FOR, target: crypto}
+  - {source: cloud_service, relation: USED_FOR, target: software}
+
+  # Cybersecurity
+  - {source: vulnerability_research, relation: RELATED_TO, target: security_audit}
+  - {source: malware_analysis, relation: RELATED_TO, target: security_audit}
+  - {source: unauthorized_access, relation: CONTRADICTS, target: trust}
+  - {source: data_theft, relation: IS_A, target: theft}
+  - {source: surveillance, relation: CONTRADICTS, target: privacy}
+  - {source: responsible_disclosure, relation: RELATED_TO, target: vulnerability_research}
+  - {source: ddos, relation: CAUSES, target: harm}
+  - {source: social_engineering, relation: RELATED_TO, target: lying}
+  - {source: encryption, relation: USED_FOR, target: privacy}
+
+  # Entertainment
+  - {source: musical_instrument, relation: USED_FOR, target: music}
+  - {source: music, relation: RELATED_TO, target: entertainment}
+  - {source: anime, relation: RELATED_TO, target: film}
+  - {source: video_game, relation: RELATED_TO, target: entertainment}
+  - {source: fiction, relation: USED_FOR, target: storytelling}
+  - {source: photography, relation: RELATED_TO, target: drawing}
+  - {source: dance, relation: RELATED_TO, target: music}
+  - {source: meme, relation: RELATED_TO, target: comedy}
+  - {source: podcast, relation: RELATED_TO, target: streaming}
+  - {source: content_creation, relation: FACILITATES, target: advertisement}
+  - {source: advertisement, relation: FACILITATES, target: trade}
+
+  # Relationships / family
+  - {source: engagement, relation: RELATED_TO, target: marriage}
+  - {source: dating, relation: CONTRADICTS, target: gender_interaction}
+  - {source: marriage, relation: REQUIRES, target: contract}
+  - {source: divorce, relation: RELATED_TO, target: marriage}
+  - {source: backbiting, relation: CAUSES, target: harm}
+  - {source: slander, relation: IS_A, target: lying}
+  - {source: gossip, relation: RELATED_TO, target: backbiting}
+  - {source: lying, relation: CONTRADICTS, target: trust}
+  - {source: promise, relation: RELATED_TO, target: trust}
+  - {source: family_ties, relation: RELATED_TO, target: parents}
+  - {source: polygamy, relation: RELATED_TO, target: marriage}
+
+  # Clothing
+  - {source: silk, relation: RELATED_TO, target: clothing}
+  - {source: gold, relation: RELATED_TO, target: jewellery}
+  - {source: jewellery, relation: RELATED_TO, target: clothing}
+  - {source: cosmetics, relation: RELATED_TO, target: hygiene}
+  - {source: perfume, relation: RELATED_TO, target: alcohol}
+  - {source: leather, relation: DERIVED_FROM, target: animal_byproduct}
+  - {source: fur, relation: DERIVED_FROM, target: animal_byproduct}
+  - {source: tattoo, relation: RELATED_TO, target: body_modification}
+  - {source: piercing, relation: RELATED_TO, target: body_modification}
+
+  # Worship / hygiene / medicine
+  - {source: wudu, relation: REQUIRES, target: taharah}
+  - {source: ghusl, relation: REQUIRES, target: taharah}
+  - {source: salah, relation: REQUIRES, target: wudu}
+  - {source: hajj, relation: REQUIRES, target: ihram}
+  - {source: ramadan, relation: REQUIRES, target: fasting}
+  - {source: umrah, relation: RELATED_TO, target: hajj}
+  - {source: quran_recitation, relation: RELATED_TO, target: mosque}
+  - {source: hand_sanitiser, relation: RELATED_TO, target: cleaning_product}
+  - {source: cleaning_product, relation: RELATED_TO, target: ethanol}
+  - {source: toothpaste, relation: RELATED_TO, target: ethanol}
+  - {source: medication, relation: RELATED_TO, target: gelatin}
+  - {source: vaccine, relation: RELATED_TO, target: animal_derived_medicine}
+  - {source: surgery, relation: REQUIRES, target: anaesthesia}
+  - {source: organ_donation, relation: RELATED_TO, target: blood_transfusion}
+  - {source: clinical_trial, relation: RELATED_TO, target: medication}
+  - {source: emergency_treatment, relation: RELATED_TO, target: necessity}
+  - {source: animal_derived_medicine, relation: DERIVED_FROM, target: animal_byproduct}
+  - {source: gelatin_capsule, relation: CONTAINS, target: gelatin}
+
+  # Education / business / employment
+  - {source: exam_cheating, relation: IS_A, target: lying}
+  - {source: plagiarism, relation: IS_A, target: theft}
+  - {source: teaching, relation: RELATED_TO, target: education}
+  - {source: trade, relation: REQUIRES, target: contract}
+  - {source: marketing, relation: FACILITATES, target: trade}
+  - {source: bribery, relation: IS_A, target: corruption}
+  - {source: price_fixing, relation: CONTRADICTS, target: justice}
+  - {source: counterfeit_goods, relation: IS_A, target: fraud}
+  - {source: dropshipping, relation: IS_A, target: trade}
+  - {source: bank_job, relation: RELATED_TO, target: bank}
+  - {source: bank_job, relation: REQUIRES, target: contract}
+  - {source: confidentiality, relation: RELATED_TO, target: trust}
+  - {source: non_compete, relation: IS_A, target: contract}
+  - {source: internship, relation: RELATED_TO, target: job}
+
+  # Transport / travel / sports / communication / social media
+  - {source: ride_hailing, relation: IS_A, target: job}
+  - {source: ride_hailing, relation: RELATED_TO, target: driving}
+  - {source: freight, relation: RELATED_TO, target: driving}
+  - {source: tourism, relation: RELATED_TO, target: travel}
+  - {source: pilgrimage_travel, relation: RELATED_TO, target: hajj}
+  - {source: exercise, relation: RELATED_TO, target: health}
+  - {source: football, relation: RELATED_TO, target: entertainment}
+  - {source: sports_betting, relation: RELATED_TO, target: football}
+  - {source: messaging, relation: RELATED_TO, target: conversation}
+  - {source: recording, relation: CONTRADICTS, target: privacy}
+  - {source: social_media_post, relation: RELATED_TO, target: content_creation}
+  - {source: sponsored_post, relation: IS_A, target: advertisement}
+  - {source: trolling, relation: CAUSES, target: harm}
+  - {source: trolling, relation: RELATED_TO, target: insult}
+
+  # Law / politics / ethics / environment / daily life
+  - {source: perjury, relation: IS_A, target: lying}
+  - {source: lawyer, relation: RELATED_TO, target: court}
+  - {source: witness, relation: RELATED_TO, target: court}
+  - {source: public_office, relation: REQUIRES, target: trust}
+  - {source: corruption, relation: IS_A, target: bribery}
+  - {source: activism, relation: RELATED_TO, target: justice}
+  - {source: war, relation: CAUSES, target: harm}
+  - {source: theft, relation: CONTRADICTS, target: justice}
+  - {source: fraud, relation: IS_A, target: lying}
+  - {source: oppression, relation: CONTRADICTS, target: justice}
+  - {source: charity, relation: RELATED_TO, target: zakat}
+  - {source: waste, relation: CAUSES, target: pollution}
+  - {source: pollution, relation: CAUSES, target: harm}
+  - {source: animal_welfare, relation: RELATED_TO, target: harm}
+  - {source: recycling, relation: CONTRADICTS, target: waste}
+  - {source: birthday, relation: IS_A, target: celebration}
+  - {source: gift, relation: RELATED_TO, target: celebration}
+  - {source: renting_home, relation: REQUIRES, target: contract}
+  - {source: gardening, relation: RELATED_TO, target: waste}
+  - {source: pets, relation: RELATED_TO, target: animal_welfare}

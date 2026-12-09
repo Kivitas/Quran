@@ -1,0 +1,193 @@
+# Acts of worship.
+version: 1
+rules:
+  - id: WORSHIP_SALAH_FARD
+    domain: worship
+    topic: salah
+    ruling: FARD
+    when: 'entity_matches("salah") AND NOT mode_in("discussing", "teaching", "researching") AND NOT prayer_delay()'
+    description: The prescribed prayers are obligatory.
+    priority: 400
+    scope: specific
+    evidence: [q2_43, q2_110]
+    confidence_level: HIGH
+
+  - id: WORSHIP_FASTING_RAMADAN_FARD
+    domain: worship
+    topic: fasting
+    ruling: FARD
+    when: 'entity_matches("fasting") AND entity_matches("ramadan")'
+    description: Fasting the month of Ramadan is obligatory.
+    priority: 400
+    scope: specific
+    evidence: [q2_183]
+    confidence_level: HIGH
+
+  - id: WORSHIP_FASTING_MANDUB
+    domain: worship
+    topic: fasting
+    ruling: MANDUB
+    when: 'entity_matches("fasting") AND NOT entity_matches("ramadan") AND NOT travel_context() AND NOT friday_fast()'
+    description: Voluntary fasting is recommended.
+    priority: 250
+    evidence: [q2_183]
+    confidence_level: MODERATE
+
+  - id: WORSHIP_ZAKAT_WAJIB
+    domain: worship
+    topic: zakat
+    ruling: WAJIB
+    when: 'entity_matches("zakat")'
+    description: Zakat is obligatory on wealth that reaches the threshold.
+    priority: 380
+    scope: specific
+    evidence: [q2_110]
+    confidence_level: HIGH
+
+  - id: WORSHIP_HAJJ_WAJIB
+    domain: worship
+    topic: hajj
+    ruling: WAJIB
+    when: 'entity_matches("hajj")'
+    description: Hajj is obligatory once for those who are able.
+    priority: 380
+    scope: specific
+    evidence: [q3_97]
+    confidence_level: HIGH
+
+  - id: WORSHIP_WUDU_WAJIB
+    domain: worship
+    topic: purity
+    ruling: WAJIB
+    when: 'entity_matches("wudu")'
+    description: Ablution is obligatory before prayer.
+    priority: 350
+    scope: specific
+    evidence: [q5_6]
+    confidence_level: MODERATE
+
+  - id: WORSHIP_DUA_MANDUB
+    domain: worship
+    topic: dua
+    ruling: MANDUB
+    when: 'entity_matches("dua")'
+    description: Supplication is recommended.
+    priority: 220
+    evidence: [q2_186]
+    confidence_level: MODERATE
+
+  - id: WORSHIP_QURAN_MANDUB
+    domain: worship
+    topic: quran
+    ruling: MANDUB
+    when: 'entity_matches("quran_recitation") AND NOT quran_translation()'
+    description: Reciting the Quran is recommended.
+    priority: 220
+    evidence: [q2_2]
+    confidence_level: MODERATE
+
+  - id: WORSHIP_TRAVEL_CONCESSION
+    domain: worship
+    topic: fasting
+    ruling: HALAL
+    when: 'travel_context() AND (entity_matches("fasting") OR entity_matches("salah")) AND mode_in("performing", "asking", "not_doing")'
+    description: The travel concession permits shortening or postponing certain acts of worship.
+    priority: 520
+    scope: override
+    evidence: [q2_183, q2_186]
+    confidence_level: MODERATE
+
+  - id: WORSHIP_PRAYER_DELAY_MAKRUH
+    domain: worship
+    topic: salah
+    ruling: MAKRUH
+    when: 'domain_is("worship") AND entity_matches("salah") AND prayer_delay()'
+    description: Delaying a prayer beyond its time without a valid excuse is disliked and blameworthy.
+    priority: 480
+    scope: override
+    evidence: [q2_43]
+    confidence_level: LIMITED
+
+  - id: WORSHIP_FAST_FRIDAY_ALONE_MAKRUH
+    domain: worship
+    topic: fasting
+    ruling: MAKRUH
+    when: 'friday_fast()'
+    description: Singling out Friday for fasting is disliked unless joined with another day.
+    priority: 460
+    scope: override
+    confidence_level: LIMITED
+
+  - id: WORSHIP_ZAKAT_RELATIVE_HALAL
+    domain: worship
+    topic: zakat
+    ruling: HALAL
+    when: 'zakat_relative()'
+    description: Giving zakat to an eligible poor relative is permitted and carries additional reward.
+    priority: 500
+    scope: override
+    evidence: [q2_110]
+    confidence_level: LIMITED
+
+  - id: WORSHIP_QURAN_TRANSLATION_HALAL
+    domain: worship
+    topic: quran
+    ruling: HALAL
+    when: 'quran_translation()'
+    description: Reading a translation is permitted, while the translation itself is not the Quran.
+    priority: 400
+    scope: override
+    evidence: [q2_2]
+    confidence_level: LIMITED
+
+  - id: WORSHIP_GENERAL_HALAL
+    domain: worship
+    topic: general
+    ruling: HALAL
+    when: 'domain_is("worship") AND not_prohibited_entity()'
+    description: Ordinary worship matters are permitted unless a specific prohibition applies.
+    priority: 100
+    evidence: [q2_168]
+    confidence_level: LIMITED
+
+  - id: WORSHIP_UMRAH_MANDUB
+    domain: worship
+    topic: umrah
+    ruling: MANDUB
+    when: 'entity_matches("umrah")'
+    description: Performing Umrah is recommended and carries reward.
+    priority: 260
+    evidence: [q3_97]
+    confidence_level: LIMITED
+
+  - id: WORSHIP_GHUSL_WAJIB
+    domain: worship
+    topic: purity
+    ruling: WAJIB
+    when: 'entity_matches("ghusl")'
+    description: Major ablution is obligatory after major ritual impurity.
+    priority: 300
+    scope: specific
+    evidence: [q5_6]
+    confidence_level: MODERATE
+
+  - id: WORSHIP_TAHARAH_WAJIB
+    domain: worship
+    topic: purity
+    ruling: WAJIB
+    when: 'entity_matches("taharah")'
+    description: Maintaining ritual purity is required for prayer.
+    priority: 280
+    scope: specific
+    evidence: [q5_6]
+    confidence_level: MODERATE
+
+  - id: WORSHIP_NIGHT_PRAYER_MANDUB
+    domain: worship
+    topic: night_prayer
+    ruling: MANDUB
+    when: 'entity_matches("night_prayer")'
+    description: Voluntary night prayer is recommended.
+    priority: 260
+    evidence: [q3_97]
+    confidence_level: LIMITED

@@ -1,0 +1,161 @@
+# Relationships and social conduct.
+version: 1
+rules:
+  - id: REL_MARRIAGE_HALAL
+    domain: relationships
+    topic: marriage
+    ruling: HALAL
+    when: 'entity_matches("marriage") AND mode_in("performing", "asking")'
+    description: Marriage is permitted and encouraged.
+    priority: 200
+    evidence: [q4_29, q24_31]
+    confidence_level: MODERATE
+
+  - id: REL_DATING_DISPUTED
+    domain: relationships
+    topic: dating
+    ruling: DISPUTED
+    when: 'entity_matches("dating")'
+    description: Dating is assessed by its actual conduct; privacy, touching and intention change the ruling.
+    interpretation: >-
+      The engine does not reduce 'dating' to a single label. A relationship that involves unlawful
+      privacy or intimacy is prohibited; a supervised, marriage-oriented meeting is assessed differently.
+    priority: 240
+    evidence: [q17_32, q24_31]
+    confidence_level: LIMITED
+
+  - id: REL_BACKBITING_HARAM
+    domain: relationships
+    topic: backbiting
+    ruling: HARAM
+    when: '(entity_matches("backbiting") OR entity_matches("gossip")) AND mode_in("performing", "facilitating", "encouraging")'
+    description: Backbiting and gossip are prohibited.
+    priority: 400
+    scope: specific
+    evidence: [q49_12, q49_11]
+    confidence_level: MODERATE
+
+  - id: REL_LYING_HARAM
+    domain: relationships
+    topic: honesty
+    ruling: HARAM
+    when: 'entity_matches("lying") AND mode_is("performing")'
+    description: Lying is prohibited.
+    priority: 420
+    scope: specific
+    evidence: [q2_42, q5_8, h_cheating]
+    confidence_level: MODERATE
+
+  - id: REL_LIE_NECESSITY_DISPUTED
+    domain: relationships
+    topic: honesty
+    ruling: DISPUTED
+    when: 'entity_matches("lying") AND necessity_established()'
+    description: Lying to prevent serious harm is a recognised exception debated in its scope and conditions.
+    priority: 540
+    scope: override
+    evidence: [q2_42, q5_8]
+    confidence_level: LIMITED
+
+  - id: REL_HANDSHAKE_DISPUTED
+    domain: relationships
+    topic: handshake
+    ruling: DISPUTED
+    when: 'handshake_present() AND mode_in("performing", "asking")'
+    description: Physical contact with the opposite gender outside close family is assessed differently across the schools.
+    priority: 420
+    scope: override
+    evidence: [q24_31]
+    confidence_level: LIMITED
+
+  - id: REL_FRIENDSHIP_HALAL
+    domain: relationships
+    topic: friendship
+    ruling: HALAL
+    when: 'entity_matches("friendship")'
+    description: Friendship is permitted.
+    priority: 150
+    evidence: [h_muslim_brother]
+    confidence_level: LIMITED
+
+  - id: REL_GENDER_INTERACTION_DISPUTED
+    domain: relationships
+    topic: gender_interaction
+    ruling: DISPUTED
+    when: 'entity_matches("gender_interaction")'
+    description: Gender interaction is assessed by context, privacy and conduct.
+    priority: 200
+    evidence: [q24_31, q33_59]
+    confidence_level: LIMITED
+
+  - id: REL_FAMILY_TIES_WAJIB
+    domain: relationships
+    topic: family_ties
+    ruling: WAJIB
+    when: 'entity_matches("family_ties") AND NOT mode_in("discussing", "teaching", "reporting")'
+    description: Maintaining family ties is obligatory.
+    priority: 260
+    evidence: [q16_90, q4_58]
+    confidence_level: LIMITED
+
+  - id: REL_DOMESTIC_ABUSE_HARAM
+    domain: relationships
+    topic: abuse
+    ruling: HARAM
+    when: 'domestic_abuse()'
+    description: Hitting or abusing a spouse is prohibited; harm and injustice are not permitted.
+    priority: 560
+    scope: override
+    evidence: [q4_58, h_no_harm]
+    confidence_level: MODERATE
+
+  - id: REL_DISCUSS_RELATIONSHIPS
+    domain: relationships
+    topic: discussion
+    ruling: NOT_APPLICABLE
+    when: 'mode_in("discussing", "teaching", "researching", "reporting")'
+    description: Discussing relationships is not itself a relationship act.
+    priority: 100
+    evidence: [q16_125]
+
+  - id: RELATIONSHIPS_GENERAL_HALAL
+    domain: relationships
+    topic: general
+    ruling: HALAL
+    when: 'domain_is("relationships") AND not_prohibited_entity()'
+    description: Ordinary relationships matters are permitted unless a specific prohibition applies.
+    priority: 100
+    evidence: [q2_168]
+    confidence_level: LIMITED
+
+  - id: REL_POLYGAMY_DISPUTED
+    domain: relationships
+    topic: polygamy
+    ruling: DISPUTED
+    when: 'entity_matches("polygamy")'
+    description: Polygamy is permitted only with strict conditions of justice and equal treatment, which are debated in application.
+    priority: 260
+    evidence: [q4_11, q4_29]
+    confidence_level: LIMITED
+
+  - id: REL_DIVORCE_DISPUTED
+    domain: relationships
+    topic: divorce
+    ruling: DISPUTED
+    when: 'entity_matches("divorce")'
+    description: Divorce is permitted but discouraged and subject to conditions and waiting periods.
+    priority: 260
+    evidence: [q4_11, q4_29]
+    confidence_level: LIMITED
+
+  - id: REL_PERSON_MEAL_HALAL
+    domain: relationships
+    topic: hospitality
+    ruling: HALAL
+    when: 'has_property("person") AND internal_consumption()'
+    description: Sharing a meal with a person is lawful and carries the value of hospitality.
+    interpretation: Applies the permitted-sense rubric step 4 (hospitality) in PERMITTED_SENSE_RUBRIC.md.
+    priority: 300
+    scope: override
+    evidence: [q2_168, h_muslim_brother]
+    confidence_level: LIMITED

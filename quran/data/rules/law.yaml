@@ -1,0 +1,73 @@
+# Law, courts and legal practice.
+version: 1
+rules:
+  - id: LAW_PERJURY_HARAM
+    domain: law
+    topic: evidence
+    ruling: HARAM
+    when: 'entity_matches("perjury")'
+    description: False testimony is prohibited.
+    priority: 450
+    scope: specific
+    evidence: [q2_42, q5_8, q4_135]
+    confidence_level: MODERATE
+
+  - id: LAW_LAWYER_HALAL
+    domain: law
+    topic: lawyer
+    ruling: HALAL
+    when: 'entity_matches("lawyer") AND NOT promotes_prohibited() AND NOT deception_present()'
+    description: Legal practice is permitted when it serves justice and does not facilitate wrongdoing.
+    priority: 200
+    evidence: [q5_8, q4_135, q4_58]
+    confidence_level: LIMITED
+
+  - id: LAW_CONTRACT_WAJIB
+    domain: law
+    topic: contracts
+    ruling: WAJIB
+    when: 'entity_matches("contract") AND NOT entity_matches("non_compete") AND mode_in("performing", "asking")'
+    description: Fulfilling a valid contract is obligatory.
+    priority: 320
+    evidence: [q5_1, q2_282, q4_58]
+    confidence_level: MODERATE
+
+  - id: LAW_LITIGATION_DISPUTED
+    domain: law
+    topic: courts
+    ruling: DISPUTED
+    when: 'entity_matches("court") AND mode_is("performing")'
+    description: Litigation is permitted to obtain a right but is discouraged where reconciliation is possible.
+    priority: 220
+    evidence: [q4_58, q5_8]
+    confidence_level: LIMITED
+
+  - id: LAW_DISCUSS
+    domain: law
+    topic: discussion
+    ruling: NOT_APPLICABLE
+    when: 'mode_in("discussing", "teaching", "researching", "reporting")'
+    description: Discussing law is not a legal act.
+    priority: 100
+    evidence: [q16_125]
+
+  - id: LAW_GENERAL_HALAL
+    domain: law
+    topic: general
+    ruling: HALAL
+    when: 'domain_is("law") AND not_prohibited_entity()'
+    description: Ordinary law matters are permitted unless a specific prohibition applies.
+    priority: 100
+    evidence: [q2_168]
+    confidence_level: LIMITED
+
+  - id: LAW_NON_COMPETE_DISPUTED
+    domain: law
+    topic: contracts
+    ruling: DISPUTED
+    when: 'entity_matches("non_compete")'
+    description: Non-compete clauses are debated; their validity depends on scope, duration and harm.
+    priority: 300
+    scope: specific
+    evidence: [q5_1, q2_282]
+    confidence_level: LIMITED

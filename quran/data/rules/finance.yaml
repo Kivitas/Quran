@@ -1,0 +1,229 @@
+# Finance: riba, banking, investment, insurance and gambling.
+version: 1
+rules:
+  - id: FIN_GAMBLING_HARAM
+    domain: finance
+    topic: gambling
+    ruling: HARAM
+    when: 'financial_gambling() AND gambling_involvement()'
+    description: Participating in gambling is prohibited.
+    priority: 500
+    scope: specific
+    evidence: [q5_90, q5_91, q2_219]
+    confidence_level: HIGH
+    ontology_refs: [gambling, casino, lottery, sports_betting]
+
+  - id: FIN_GAMBLING_OBSERVE_DISPUTED
+    domain: finance
+    topic: gambling
+    ruling: DISPUTED
+    when: 'financial_gambling() AND mode_is("observing")'
+    description: Watching gambling is not the same as gambling, but content and normalisation matter.
+    priority: 220
+    evidence: [q5_90, q5_2]
+    confidence_level: LIMITED
+
+  - id: FIN_GAMBLING_DEPICTION_DISPUTED
+    domain: finance
+    topic: gambling
+    ruling: DISPUTED
+    when: 'financial_gambling() AND depicting() AND NOT promotes_prohibited()'
+    description: Depicting gambling in fiction is evaluated separately from gambling itself.
+    interpretation: The engine does not equate depiction with performance, but the presentation may still matter.
+    priority: 210
+    evidence: [q5_90, q16_125]
+    confidence_level: LIMITED
+
+  - id: FIN_RIBA_HARAM
+    domain: finance
+    topic: riba
+    ruling: HARAM
+    when: 'financial_riba() AND mode_in("performing", "buying", "selling", "facilitating", "manufacturing", "encouraging") AND NOT interest_calculation_only()'
+    description: Charging, paying or facilitating riba is prohibited.
+    priority: 480
+    scope: specific
+    evidence: [q2_275, q2_278, q2_279, q3_130, h_riba_participants]
+    confidence_level: HIGH
+    ontology_refs: [riba, loan, mortgage, credit_card]
+
+  - id: FIN_INTEREST_CALCULATION_DISPUTED
+    domain: finance
+    topic: riba
+    ruling: DISPUTED
+    when: 'domain_is("finance") AND financial_riba() AND interest_calculation_only()'
+    description: Writing a calculation tool is not itself a riba contract, but facilitation is debated.
+    interpretation: >-
+      Scholars distinguish calculating or explaining interest from writing contracts, processing
+      loans or advising clients. The engine preserves the disagreement instead of forcing a label.
+    priority: 300
+    scope: specific
+    evidence: [q2_275, q5_2, h_riba_participants]
+    confidence_level: LIMITED
+
+  - id: FIN_SAVINGS_ACCOUNT_RIBA
+    domain: finance
+    topic: banking
+    ruling: HARAM
+    when: 'entity_matches("savings_account") AND financial_riba() AND mode_in("performing", "buying")'
+    description: Deliberately earning interest on a savings account is riba.
+    interpretation: >-
+      This concerns the interest component of the account, not every interaction with a bank.
+      Necessity and the treatment of unavoidable interest are separate discussions.
+    priority: 400
+    scope: specific
+    evidence: [q2_275, q2_279, h_riba_participants]
+    confidence_level: MODERATE
+
+  - id: FIN_MORTGAGE_RIBA
+    domain: finance
+    topic: mortgage
+    ruling: HARAM
+    when: 'entity_matches("mortgage") AND financial_riba()'
+    description: A conventional interest-bearing mortgage contains riba.
+    interpretation: >-
+      The engine reports the riba component. Necessity, alternative structures and the treatment of
+      unavoidable interest are separate questions requiring their own facts.
+    priority: 420
+    scope: specific
+    evidence: [q2_275, q2_278, h_riba_participants]
+    confidence_level: MODERATE
+
+  - id: FIN_BANK_JOB_DIRECT_RIBA
+    domain: finance
+    topic: employment_income
+    ruling: HARAM
+    when: 'entity_matches("bank") AND bank_role_known() AND role_directly_riba()'
+    description: Directly writing, processing or advising on riba contracts is prohibited.
+    priority: 640
+    scope: override
+    evidence: [h_riba_participants, q5_2, q2_275]
+    confidence_level: MODERATE
+
+  - id: FIN_BANK_JOB_INCIDENTAL
+    domain: finance
+    topic: employment_income
+    ruling: DISPUTED
+    when: 'entity_matches("bank") AND bank_role_known() AND role_incidental()'
+    description: Ancillary roles at a conventional bank are assessed differently by the schools.
+    interpretation: >-
+      Positions that do not write, witness, process or advise on riba are debated: some scholars
+      permit them, others prohibit cooperation with an institution whose core income includes riba.
+    priority: 620
+    scope: override
+    evidence: [h_riba_participants, q5_2]
+    confidence_level: LIMITED
+
+  - id: FIN_BANK_JOB_UNKNOWN
+    domain: finance
+    topic: employment_income
+    ruling: INSUFFICIENT_INFORMATION
+    when: 'entity_matches("bank") AND action_is("work") AND NOT bank_role_known()'
+    description: The ruling on bank employment depends on the actual role and duties.
+    priority: 600
+    scope: override
+    evidence: [h_riba_participants, q5_2]
+    confidence_level: LIMITED
+
+  - id: FIN_INSURANCE_DISPUTED
+    domain: finance
+    topic: insurance
+    ruling: DISPUTED
+    when: 'entity_matches("insurance")'
+    description: Conventional insurance involves uncertainty and riba; schools and contemporary bodies differ on details.
+    priority: 250
+    evidence: [q2_275, q4_29]
+    interpretation: Takaful is presented as the cooperative alternative; this is not a blanket prohibition of every policy.
+    confidence_level: LIMITED
+    ontology_refs: [insurance, takaful]
+
+  - id: FIN_CRYPTO_DISPUTED
+    domain: finance
+    topic: crypto
+    ruling: DISPUTED
+    when: 'entity_matches("crypto") OR entity_matches("defi") OR entity_matches("staking")'
+    description: Contemporary scholarly positions on cryptocurrency differ.
+    interpretation: >-
+      Concerns include gharar, lack of a productive underlying asset, and speculative trading.
+      There is no settled cross-school consensus in the sources bundled here.
+    priority: 240
+    evidence:
+      - type: SCHOLARLY
+        reference: Contemporary fatwa literature on cryptocurrencies (summary)
+        verified: false
+        note: No single position is presented as consensus.
+    confidence_level: LIMITED
+    ontology_refs: [crypto, defi, staking]
+
+  - id: FIN_SPECULATION_DISPUTED
+    domain: finance
+    topic: derivatives
+    ruling: DISPUTED
+    when: 'market_speculation()'
+    description: Speculative instruments involve uncertainty and are assessed differently.
+    priority: 230
+    evidence: [q4_29, q2_275]
+    confidence_level: LIMITED
+
+  - id: FIN_INVESTMENT_HALAL
+    domain: finance
+    topic: investment
+    ruling: HALAL
+    when: 'domain_is("finance") AND mode_in("performing", "buying") AND NOT financial_riba() AND NOT market_speculation() AND NOT financial_gambling() AND NOT pork_present() AND NOT intoxicating_beverage_present() AND NOT ambiguity_present("income_mix")'
+    description: Investment without riba, gambling or excessive uncertainty is permitted.
+    priority: 180
+    evidence: [q2_275, q4_29]
+    confidence_level: MODERATE
+
+  - id: FIN_GAMBLING_FACILITATION
+    domain: finance
+    topic: gambling
+    ruling: HARAM
+    when: 'financial_gambling() AND mode_in("manufacturing", "facilitating", "selling", "encouraging")'
+    description: Facilitating gambling through products, services or promotion is prohibited.
+    priority: 470
+    evidence: [q5_90, q5_2]
+    confidence_level: MODERATE
+
+  - id: FIN_CREDIT_CARD_DISPUTED
+    domain: finance
+    topic: credit
+    ruling: DISPUTED
+    when: 'entity_matches("credit_card")'
+    description: Credit cards involve a conditional interest obligation; use without falling into riba is debated.
+    priority: 700
+    scope: override
+    evidence: [q2_275, q2_278]
+    confidence_level: LIMITED
+
+  - id: FIN_PORK_INVESTMENT_DISPUTED
+    domain: finance
+    topic: investment
+    ruling: DISPUTED
+    when: 'domain_is("finance") AND pork_present() AND mode_in("performing", "buying")'
+    description: Investing in a business that trades in pork is assessed by the share and nature of that income.
+    priority: 520
+    scope: override
+    evidence: [q2_173, q5_2]
+    confidence_level: LIMITED
+
+  - id: FIN_ALCOHOL_INVESTMENT_DISPUTED
+    domain: finance
+    topic: investment
+    ruling: DISPUTED
+    when: 'domain_is("finance") AND entity_matches("alcohol") AND mode_in("performing", "buying")'
+    description: Investing in a company whose trade includes alcohol is assessed by the share and nature of that income.
+    priority: 520
+    scope: override
+    evidence: [q5_90, q5_2]
+    confidence_level: LIMITED
+
+  - id: FIN_MIXED_INCOME_INSUFFICIENT
+    domain: finance
+    topic: business_income
+    ruling: INSUFFICIENT_INFORMATION
+    when: 'ambiguity_present("income_mix")'
+    description: The ruling depends on the share and nature of the disputed income, which is not stated.
+    priority: 600
+    scope: override
+    evidence: [q5_2, q2_42]
+    confidence_level: LIMITED

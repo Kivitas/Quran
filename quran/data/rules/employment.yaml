@@ -1,0 +1,75 @@
+# Employment and work.
+version: 1
+rules:
+  - id: EMP_BANK_JOB_DIRECT
+    domain: employment
+    topic: bank_job
+    ruling: HARAM
+    when: '(entity_matches("bank_job") OR entity_matches("bank")) AND role_directly_riba()'
+    description: A role that directly writes, processes or advises on riba is prohibited.
+    priority: 420
+    scope: specific
+    evidence: [h_riba_participants, q5_2]
+    confidence_level: MODERATE
+
+  - id: EMP_BANK_JOB_UNKNOWN
+    domain: employment
+    topic: bank_job
+    ruling: INSUFFICIENT_INFORMATION
+    when: '(entity_matches("bank_job") OR entity_matches("bank")) AND NOT bank_role_known()'
+    description: The ruling depends on the actual duties of the bank job.
+    priority: 400
+    scope: specific
+    evidence: [h_riba_participants, q5_2]
+    confidence_level: LIMITED
+
+  - id: EMP_BANK_JOB_INCIDENTAL_DISPUTED
+    domain: employment
+    topic: bank_job
+    ruling: DISPUTED
+    when: '(entity_matches("bank_job") OR entity_matches("bank")) AND role_incidental()'
+    description: Ancillary bank roles are assessed differently across the schools.
+    priority: 560
+    scope: override
+    evidence: [h_riba_participants, q5_2]
+    confidence_level: LIMITED
+
+  - id: EMP_WORK_HALAL
+    domain: employment
+    topic: job
+    ruling: HALAL
+    when: 'domain_is("employment") AND mode_is("performing") AND NOT promotes_prohibited() AND NOT facilitates_prohibited() AND NOT deception_present()'
+    description: Permissible work is lawful, and wages are due.
+    priority: 160
+    evidence: [q2_275, h_wages, h_best_earning]
+    confidence_level: MODERATE
+
+  - id: EMP_WAGE_OBLIGATION
+    domain: employment
+    topic: wages
+    ruling: WAJIB
+    when: 'domain_is("employment") AND entity_matches("salary") AND mode_is("performing")'
+    description: Paying the agreed wage without delay is obligatory for the employer.
+    priority: 240
+    evidence: [h_wages, q4_58]
+    confidence_level: MODERATE
+
+  - id: EMP_HARAM_GOODS_DISPUTED
+    domain: employment
+    topic: prohibited_goods
+    ruling: DISPUTED
+    when: 'domain_is("employment") AND entity_in("alcohol", "khamr", "pork", "gambling")'
+    description: Working with prohibited goods is assessed by the degree of direct involvement and facilitation.
+    priority: 500
+    scope: override
+    evidence: [q5_2, q5_90]
+    confidence_level: LIMITED
+
+  - id: EMP_DISCUSS_WORK
+    domain: employment
+    topic: discussion
+    ruling: NOT_APPLICABLE
+    when: 'mode_in("discussing", "teaching", "researching", "reporting")'
+    description: Discussing employment is not itself an employment act.
+    priority: 100
+    evidence: [q16_125]
